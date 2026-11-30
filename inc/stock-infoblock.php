@@ -119,9 +119,9 @@ function heba_stock_infoblock_html( $product ) {
 		<div class="heba-stock-info__head">
 			<span class="heba-stock-info__icon" aria-hidden="true"><i class="fas <?php echo esc_attr( $state['icon'] ); ?>"></i></span>
 			<div class="heba-stock-info__text">
-				<p class="heba-stock-info__title"><?php echo esc_html( $state['title'] ); ?></p>
+				<div class="heba-stock-info__title"><?php echo esc_html( $state['title'] ); ?></div>
 				<?php if ( $state['note'] ) : ?>
-					<p class="heba-stock-info__note">V prípade výnimiek v doprave Vás budeme kontaktovať e-mailom.</p>
+					<div class="heba-stock-info__note">V prípade výnimiek v doprave Vás budeme kontaktovať e-mailom.</div>
 				<?php endif; ?>
 			</div>
 		</div>
@@ -179,6 +179,13 @@ add_filter(
 
 		if ( ! heba_stock_infoblock_is_main_product( $product ) || $product->is_type( 'variable' ) ) {
 			return $html;
+		}
+
+		// Variácie: HTML ide do JSON-u data-product_variations a zobrazí sa iba cez
+		// šablónu variácie. Niektoré pluginy (swatches) volajú get_available_variations()
+		// viackrát, takže tu nededuplikujeme.
+		if ( $product->is_type( 'variation' ) ) {
+			return heba_stock_infoblock_html( $product );
 		}
 
 		// Medizin vypisuje sklad druhýkrát vedľa poľa množstva (quantity wrapper).
