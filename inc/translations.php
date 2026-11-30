@@ -66,3 +66,38 @@ add_filter( 'ngettext', function ( $translation, $single, $plural, $number, $dom
 add_filter( 'ngettext_with_context', function ( $translation, $single, $plural, $number, $context, $domain ) {
 	return heba_sk_fallback_plural( $translation, $single, $plural, $domain );
 }, 20, 6 );
+
+/**
+ * Labels of the sort dropdown on shop / category / search pages.
+ *
+ * The parent theme Medizin renames the options to its own strings ('Default', 'Latest', ...)
+ * and its Slovak translation of 'Default' is "Žiadne", so the default sort read
+ * "Zoradiť podľa: Žiadne". Runs after Medizin (priority 10) and sets the labels directly.
+ */
+add_filter( 'woocommerce_catalog_orderby', function ( $options ) {
+	$labels = array(
+		'menu_order' => 'Odporúčané',
+		'popularity' => 'Najpredávanejšie',
+		'rating'     => 'Najlepšie hodnotené',
+		'date'       => 'Najnovšie',
+		'price'      => 'Od najlacnejšieho',
+		'price-desc' => 'Od najdrahšieho',
+	);
+	foreach ( $labels as $key => $label ) {
+		if ( isset( $options[ $key ] ) ) {
+			$options[ $key ] = $label;
+		}
+	}
+	return $options;
+}, 20 );
+
+/**
+ * Accessible name of the sort dropdown: Medizin's 'Shop order' is translated as
+ * "Objednávka" (an order the customer places), which screen readers then announce.
+ */
+add_filter( 'gettext', function ( $translation, $text, $domain ) {
+	if ( 'medizin' === $domain && 'Shop order' === $text ) {
+		return 'Zoradenie produktov';
+	}
+	return $translation;
+}, 20, 3 );
