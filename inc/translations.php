@@ -29,8 +29,8 @@ function heba_sk_fallback_for( $text, $domain ) {
 	if ( isset( $map[ $text ] ) ) {
 		return $map[ $text ];
 	}
-	// Odkaz na zrušenie výberu variantu (single-product/add-to-cart/variable.php).
-	if ( 'Clear' === $text && in_array( $domain, array( 'woocommerce', 'medizin' ), true ) ) {
+	// Odkaz na zrušenie výberu variantu (WooCommerce variable.php, Insight Swatches templates/swatches-single.php).
+	if ( 'Clear' === $text && in_array( $domain, array( 'woocommerce', 'medizin', 'insight-swatches' ), true ) ) {
 		return 'Zrušiť výber';
 	}
 	if ( 'ajax-search-for-woocommerce' === $domain && 'in' === $text ) {
