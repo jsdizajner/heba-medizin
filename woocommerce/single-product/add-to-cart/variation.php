@@ -18,28 +18,10 @@ defined('ABSPATH') || exit;
 <script type="text/template" id="tmpl-variation-template">
 	<div class="woocommerce-variation-description">{{{ data.variation.variation_description }}}</div>
 	<div class="woocommerce-variation-price">{{{ data.variation.price_html }}}</div>
-	<div class="woocommerce-variation-stock">
-
-	<# if ( data.variation.get_stock_status === "instock" ) { #>
-		<i class="fas fa-truck"></i> Termín dodania 1 - 3 dní.<br>
-
-	<# } else if ( data.variation.get_stock_status === "onbackorder" ) { #>
-		<span><i class="fas fa-dolly"></i> Na objednávku 3 - 7 dní.</span> <br>
-
-	<# } else if ( data.variation.get_stock_status === "delayed_shipment" ) { #>
-		<span><i class="fas fa-dolly"></i> Na objednávku do 14 dní.</span> <br>
-
-	<# } else { #>
-		<span class='nostock'><i class="fas fa-times"></i> Nie je na sklade </span>
-
-	<# } #>
-
-
-	</div>
+	<div class="woocommerce-variation-availability">{{{ data.variation.availability_html }}}</div>
 
 	<div class="sku_wrapper meta-item">
 		<div class="woocommerce-variation-sku"><span id="sku-check">{{{ data.variation.sku || "-" }}}</span></div>
-		<div class="woocommerce-variation-availability">{{{ data.variation.availability_html }}}</div>
 	</div>
 
 	<# if ( data.variation.heba_medizin_ean ) { #>
