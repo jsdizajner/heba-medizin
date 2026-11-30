@@ -3,7 +3,8 @@
  * Result count, in Slovak (heba-medizin).
  *
  * The standard WooCommerce strings stayed in English on the site, so the text is set here.
- * Wording avoids Slovak plural forms.
+ * Wording avoids Slovak plural forms. Keeps Medizin's toolbar-left column wrapper,
+ * otherwise the sort dropdown is not pushed to the right edge of the content.
  *
  * @package WooCommerce\Templates
  * @version 9.4.0
@@ -11,6 +12,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
+<div class="shop-actions-toolbar-left col-md-6">
 <p class="woocommerce-result-count" <?php echo ( empty( $orderedby ) || 1 === intval( $total ) ) ? '' : 'role="alert" aria-relevant="all" data-is-sorted-by="true"'; ?>>
 	<?php
 	// phpcs:disable WordPress.Security
@@ -26,3 +28,4 @@ defined( 'ABSPATH' ) || exit;
 	// phpcs:enable WordPress.Security
 	?>
 </p>
+</div>
