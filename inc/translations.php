@@ -29,6 +29,10 @@ function heba_sk_fallback_for( $text, $domain ) {
 	if ( isset( $map[ $text ] ) ) {
 		return $map[ $text ];
 	}
+	// Odkaz na zrušenie výberu variantu (single-product/add-to-cart/variable.php).
+	if ( 'Clear' === $text && in_array( $domain, array( 'woocommerce', 'medizin' ), true ) ) {
+		return 'Zrušiť výber';
+	}
 	if ( 'ajax-search-for-woocommerce' === $domain && 'in' === $text ) {
 		return 'v';
 	}
@@ -101,3 +105,11 @@ add_filter( 'gettext', function ( $translation, $text, $domain ) {
 	}
 	return $translation;
 }, 20, 3 );
+
+/**
+ * Variant reset link: fallback when the text does not go through gettext (e.g. a parent template
+ * hardcodes "Clear").
+ */
+add_filter( 'woocommerce_reset_variations_link', function ( $html ) {
+	return str_replace( '>Clear<', '>Zrušiť výber<', $html );
+}, 20 );
