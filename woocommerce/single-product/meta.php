@@ -27,34 +27,7 @@ global $product;
 
 	<?php do_action('woocommerce_product_meta_start'); ?>
 
-	<div class="sku_wrapper meta-item">
-		<?php if ($product->is_type('variable') == false) { ?>
-			<span class="woocommerce-variation-stock">
-
-				<?php if ($product->get_stock_status() === 'instock') { ?>
-
-					<i class="fas fa-truck"></i> Termín dodania 1 - 3 dní.<br>
-					<span style="font-weight: normal;color:#696969;">V prípade výnimiek v doprave Vás budeme kontaktovať e-mailom.</span>
-
-				<?php } elseif ($product->get_stock_status() === 'onbackorder') { ?>
-
-					<span><i class="fas fa-dolly"></i> Na objednávku 3 - 7 dní.</span> <br>
-					<span style="font-weight: normal;color:#696969;">V prípade výnimiek v doprave Vás budeme kontaktovať e-mailom.</span>
-
-				<?php  } elseif ($product->get_stock_status() === 'delayed_shipment') { ?>
-
-					<span><i class="fas fa-dolly"></i> Na objednávku do 14 dní.</span> <br>
-					<span style="font-weight: normal;color:#696969;">V prípade výnimiek v doprave Vás budeme kontaktovať e-mailom.</span>
-
-				<?php } else { ?>
-
-					<span class='nostock'><i class="fas fa-times"></i> Nie je na sklade.</span>
-
-				<?php } ?>
-
-			</span>
-		<?php } ?>
-	</div>
+	<?php // Stav skladu je v infobloku nad tlačidlom, pozri inc/stock-infoblock.php. ?>
 
 	<div class="sku_wrapper meta-item">
 		<br>
