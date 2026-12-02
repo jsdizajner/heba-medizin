@@ -3,7 +3,7 @@ Theme Name: Heba
 Theme URI: http://heba.sk
 Author: Július Sipos
 Author URI: http://heba.sk
-Version: 1.11.9
+Version: 1.11.10
 Template: medizin
 Text Domain: medizin
 */
@@ -237,6 +237,85 @@ MOBILE NAVIGATION
 		fill: white !important;
 	}
 
+}
+
+/*=============== MOBILE HEADER ===============*/
+/*
+ * Medizin header-03 has no mobile layout: header-right (search min-width 230px + cart +
+ * account + burger) does not shrink and pushed the icons off-screen.
+ * Mobile: one row, logo left, search fills the rest. Cart, account and categories
+ * live in the bottom navigation, so the header icons are hidden (same breakpoint).
+ */
+@media only screen and (max-width: 960px) {
+
+	.header-03 .header-wrap {
+		align-items: center;
+		gap: 16px;
+		padding: 12px 0;
+	}
+
+	.header-03 .header-wrap .branding {
+		flex: 0 0 auto;
+		width: auto;
+	}
+
+	.header-03 .branding__logo img {
+		width: 110px !important;
+		max-width: none !important;
+		height: auto !important;
+		max-height: none !important;
+	}
+
+	.header-03 .header-right {
+		flex: 1 1 auto;
+		min-width: 0;
+		width: auto !important;
+		margin: 0;
+	}
+
+	.header-03 .header-right-outer {
+		flex-wrap: nowrap;
+		width: 100%;
+		margin: 0;
+		padding: 0;
+	}
+
+	.header-03 .header-right-wrap,
+	.header-03 .header-right > .mini-cart,
+	.header-03 .header-right > .header-login-link,
+	.header-03 .header-right > .page-open-mobile-menu {
+		display: none !important;
+	}
+
+	.header-03 .header-right .dgwt-wcas-search-wrapp {
+		min-width: 0;
+		max-width: none;
+	}
+
+	/* Cart count in the bottom navigation (replaces the hidden header mini-cart badge) */
+	.mobile-navigation-bottom .mbm-icon {
+		position: relative;
+	}
+
+	.mbm-cart-count {
+		position: absolute;
+		top: -6px;
+		right: -10px;
+		min-width: 18px;
+		height: 18px;
+		padding: 0 5px;
+		border-radius: 9px;
+		background: #2b6fa8;
+		color: #FFFFFF;
+		font-size: 11px;
+		font-weight: 700;
+		line-height: 18px;
+		text-align: center;
+	}
+
+	.mbm-cart-count.is-empty {
+		display: none;
+	}
 }
 
 .mobile-menu-overlay {

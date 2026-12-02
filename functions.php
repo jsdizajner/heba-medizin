@@ -39,6 +39,11 @@ require __DIR__ . '/inc/accessibility.php';
 require __DIR__ . '/inc/stock-infoblock.php';
 
 /**
+ * Mobile header: cart count in the bottom navigation (layout in style.css "MOBILE HEADER")
+ */
+require __DIR__ . '/inc/mobile-header.php';
+
+/**
  * Medizin_Woo::enqueue_wc_cart_fragments() calls WC()->cart->is_empty() without a null check.
  * On requests where WooCommerce has not loaded the cart (seen on 404 pages) that is a fatal error.
  * Load the cart before the theme's callback runs.
