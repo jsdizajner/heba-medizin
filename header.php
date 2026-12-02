@@ -61,7 +61,7 @@
         </li>
         <li class="mobile-navigation-bottom-nav-item">
             <a href="<?php echo wc_get_cart_url(); ?>" class="mbm-link">
-                <i class="mbm-icon"><img src="<?php echo esc_url( get_stylesheet_directory_uri()); ?>/assets/images/mobil-kosik.svg" alt="" /></i>
+                <i class="mbm-icon"><img src="<?php echo esc_url( get_stylesheet_directory_uri()); ?>/assets/images/mobil-kosik.svg" alt="" /><?php echo heba_mobile_cart_count_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from an int. ?></i>
                 <span><?php echo esc_html__( 'Košík', 'medizin' ); ?></span>
             </a>
         </li>
