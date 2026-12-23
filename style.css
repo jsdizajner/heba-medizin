@@ -3,7 +3,7 @@ Theme Name: Heba
 Theme URI: http://heba.sk
 Author: Július Sipos
 Author URI: http://heba.sk
-Version: 1.11.10
+Version: 1.11.11
 Template: medizin
 Text Domain: medizin
 */
@@ -1081,4 +1081,23 @@ body.woocommerce-page input.button:hover,
 }
 .woocommerce-variation-availability:empty {
 	display: none;
+}
+
+/* ===== Upozornenie na ilustračné fotky (inc/photo-notice.php) ===== */
+.heba-photo-notice {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin-top: 12px;
+	color: #6b6b6b;
+	font-size: 13px;
+	line-height: 1.4;
+}
+.heba-photo-notice__icon {
+	flex: 0 0 16px;
+	margin-top: 1px;
+	color: #7a7a7a;
+}
+.heba-photo-notice__text {
+	margin: 0;
 }

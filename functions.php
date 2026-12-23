@@ -39,6 +39,11 @@ require __DIR__ . '/inc/accessibility.php';
 require __DIR__ . '/inc/stock-infoblock.php';
 
 /**
+ * Product page: "photos are illustrative" notice under the gallery
+ */
+require __DIR__ . '/inc/photo-notice.php';
+
+/**
  * Mobile header: cart count in the bottom navigation (layout in style.css "MOBILE HEADER")
  */
 require __DIR__ . '/inc/mobile-header.php';
