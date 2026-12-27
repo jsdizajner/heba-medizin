@@ -163,10 +163,21 @@ function display_payment_link($order, $sent_to_admin, $plain_text, $email)
  add_action('wp_enqueue_scripts', function () {wp_enqueue_script('wc-add-to-cart-variation');});
 
 
+// Splide (homepage slider) is used only by front-page.php, so load it only there.
+// The ?ver= is the file's modification time, so browsers may cache these files long-term
+// and still pick up a changed file immediately.
 add_action('heba_head_tag', function () {
-    echo '<link href="' . get_stylesheet_directory_uri() . '/assets/splide.min.css" rel="stylesheet">';
-    echo '<script src="' . get_stylesheet_directory_uri() . '/assets/splide.min.js"></script>';
-    echo '<link href="' . get_stylesheet_directory_uri() . '/assets/heba.splide.css" rel="stylesheet">';
+    if ( ! is_front_page() ) {
+        return;
+    }
+    $asset = static function ( $file ) {
+        $path = get_stylesheet_directory() . '/assets/' . $file;
+        $ver  = file_exists( $path ) ? filemtime( $path ) : '';
+        return esc_url( get_stylesheet_directory_uri() . '/assets/' . $file . ( $ver ? '?ver=' . $ver : '' ) );
+    };
+    echo '<link href="' . $asset( 'splide.min.css' ) . '" rel="stylesheet">';
+    echo '<script src="' . $asset( 'splide.min.js' ) . '"></script>';
+    echo '<link href="' . $asset( 'heba.splide.css' ) . '" rel="stylesheet">';
 });
 
 use Carbon_Fields\Container;
