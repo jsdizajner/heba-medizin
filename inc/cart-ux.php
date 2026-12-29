@@ -177,8 +177,14 @@ add_action( 'wp_enqueue_scripts', function () {
 }, 20 );
 
 /**
- * "[Odstrániť]" next to an applied coupon: drop the brackets (styled as a small link in assets/cart.css).
+ * Heading above the items: "Košík · 3 položky" (Medizin shows only the breadcrumb).
  */
-add_filter( 'woocommerce_cart_totals_coupon_html', function ( $html ) {
-	return preg_replace( '/>\s*\[([^\]<]+)\]\s*<\/a>/u', '>$1</a>', $html );
-}, 20 );
+add_action( 'woocommerce_before_cart', function () {
+	$count = WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
+	?>
+	<div class="heba-cart-head">
+		<h1 class="heba-cart-head__title"><?php esc_html_e( 'Košík', 'medizin' ); ?></h1>
+		<span class="heba-cart-head__count"><?php echo esc_html( $count . ' ' . ( 1 === $count ? 'položka' : ( $count >= 2 && $count <= 4 ? 'položky' : 'položiek' ) ) ); ?></span>
+	</div>
+	<?php
+}, 5 );

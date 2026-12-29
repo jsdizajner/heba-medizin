@@ -115,7 +115,7 @@ add_action( 'wp_footer', function () {
 			var fsOut = document.getElementById('HebaStickyFreeship');
 			if (fsOut) {
 				if (fs) {
-					fsOut.innerHTML = fs.getAttribute('data-short') + '<span class="heba-sticky-checkout__freebar"><span style="width:' + parseInt(fs.getAttribute('data-pct'), 10) + '%"></span></span>';
+					fsOut.innerHTML = '<span class="heba-sticky-checkout__freetext"><span>' + fs.getAttribute('data-short') + '</span></span><span class="heba-sticky-checkout__freebar"><span style="width:' + parseInt(fs.getAttribute('data-pct'), 10) + '%"></span></span>';
 					fsOut.classList.toggle('is-done', fs.classList.contains('is-done'));
 					bar.classList.add('has-freeship');
 				} else {

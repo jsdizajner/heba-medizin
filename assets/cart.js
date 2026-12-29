@@ -7,6 +7,13 @@ jQuery(function ($) {
 	var timer = null;
 	var autoUpdated = false;
 
+	function syncCount() {
+		var n = parseInt($('.cart_totals').attr('data-count'), 10);
+		if (isNaN(n)) { return; }
+		var word = n === 1 ? 'položka' : (n >= 2 && n <= 4 ? 'položky' : 'položiek');
+		$('.heba-cart-head__count').text(n + ' ' + word);
+	}
+
 	function cleanup() {
 		// Only one #coupon_code may exist, WooCommerce's cart.js reads it by id.
 		// After a re-render WooCommerce puts the coupon error next to the first #coupon_code
@@ -14,7 +21,7 @@ jQuery(function ($) {
 		var $old = $('.woocommerce-cart-form .cart-collaterals-wrap .coupon-wrap');
 		var $err = $old.find('.coupon-error-notice');
 		if ($err.length) {
-			$('.heba-coupon').attr('open', true).find('.heba-coupon__form').after($err);
+			$('.heba-coupon').attr('open', true).find('.heba-coupon__form').append($err);
 			$('.heba-coupon #coupon_code').addClass('has-error').attr('aria-invalid', 'true');
 		}
 		$old.remove();
@@ -56,8 +63,13 @@ jQuery(function ($) {
 			$('.woocommerce-cart-form').removeClass('is-updating');
 			cleanup();
 		})
-		.on('updated_wc_div', function () {
-			// "Košík aktualizovaný." after every quantity change is noise when the update is automatic.
+		.on('applied_coupon removed_coupon applied_coupon_in_cart removed_coupon_in_cart', function () {
+			// The chip under the coupon field shows the result; no extra success box at the top.
+			autoUpdated = true;
+		})
+		.on('updated_wc_div updated_cart_totals', syncCount)
+		.on('updated_wc_div updated_cart_totals', function () {
+			// "Košík aktualizovaný." / "Zľavový kód bol uplatnený." – the page itself shows the change.
 			if (autoUpdated) {
 				$('.woocommerce-notices-wrapper .woocommerce-message').filter(function () {
 					return !$(this).find('a').length;
