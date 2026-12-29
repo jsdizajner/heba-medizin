@@ -686,3 +686,8 @@
 	.heba-sticky-checkout__freeship bdi { font-size: 13px !important; line-height: 18px !important; font-weight: 700; }
 	.heba-sticky-checkout__button { min-height: 44px !important; font-size: 15px !important; }
 }
+
+/* Fixes after test (30. 12.) */
+.woocommerce-cart .cart_totals .heba-coupon__form input#coupon_code { flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; }
+.woocommerce-cart .cart_totals table.shop_table .order-total th { font-weight: 700 !important; color: var(--hc-ink) !important; font-size: 17px; }
+.woocommerce-cart .cart_totals table.shop_table .order-total th .heba-order-total-note { font-weight: 400; font-size: 13px; color: var(--hc-body); }
