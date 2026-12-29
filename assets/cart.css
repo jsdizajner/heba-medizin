@@ -485,7 +485,7 @@
 	border-radius: 999px !important;
 	background: var(--hc-bg) !important;
 }
-.woocommerce-cart td.product-quantity .quantity input.qty {
+.woocommerce-cart td.product-quantity .quantity-button-wrapper .quantity input.qty {
 	order: 2;
 	flex: 1 1 auto;
 	width: 36px !important;
@@ -525,10 +525,12 @@
 .woocommerce-cart td.product-quantity .quantity button.decrease::before,
 .woocommerce-cart td.product-quantity .quantity button.increase::before {
 	content: "" !important;
+	position: static !important;
 	display: block !important;
-	width: 16px;
-	height: 16px;
-	margin: 0 auto;
+	width: 16px !important;
+	height: 16px !important;
+	margin: 0 auto !important;
+	transform: none !important;
 	background: currentColor;
 	font-size: 0;
 	-webkit-mask: var(--hc-step) center / contain no-repeat;
@@ -648,7 +650,7 @@
 	.woocommerce-cart table.woocommerce-cart-form__contents tbody tr.cart_item > td.product-remove { grid-area: rm; }
 	.woocommerce-cart td.product-remove a.tm-button { width: 32px; height: 32px; margin-top: -6px; }
 	.woocommerce-cart td.product-quantity .quantity { width: 108px !important; height: 36px !important; }
-	.woocommerce-cart td.product-quantity .quantity input.qty { height: 36px !important; }
+	.woocommerce-cart td.product-quantity .quantity-button-wrapper .quantity input.qty { height: 36px !important; }
 	.woocommerce-cart td.product-quantity .quantity button.decrease,
 	.woocommerce-cart td.product-quantity .quantity button.increase { flex-basis: 36px; width: 36px !important; height: 36px !important; }
 	.woocommerce-cart .btn-continue-shopping .tm-button { font-size: 14px; }
