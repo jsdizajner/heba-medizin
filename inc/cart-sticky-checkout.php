@@ -16,8 +16,9 @@ add_action( 'wp_footer', function () {
 	}
 	?>
 	<div class="heba-sticky-checkout" id="HebaStickyCheckout" hidden>
+		<div class="heba-sticky-checkout__freeship" id="HebaStickyFreeship" aria-hidden="true"></div>
 		<div class="heba-sticky-checkout__total">
-			<span class="heba-sticky-checkout__label"><?php esc_html_e( 'Medzisúčet', 'medizin' ); ?></span>
+			<span class="heba-sticky-checkout__label"><?php esc_html_e( 'Spolu bez dopravy', 'medizin' ); ?></span>
 			<span class="heba-sticky-checkout__value" id="HebaStickyCheckoutTotal"><?php echo wp_kses_post( WC()->cart->get_cart_subtotal() ); ?></span>
 		</div>
 		<a class="heba-sticky-checkout__button" href="<?php echo esc_url( wc_get_checkout_url() ); ?>">
@@ -86,7 +87,7 @@ add_action( 'wp_footer', function () {
 				color: #fff !important;
 			}
 			body.heba-has-sticky-checkout {
-				padding-bottom: calc(var(--heba-mbn-h, 104px) + 72px);
+				padding-bottom: calc(var(--heba-mbn-h, 104px) + 110px);
 			}
 		}
 	</style>
@@ -105,9 +106,22 @@ add_action( 'wp_footer', function () {
 			if (!native) { bar.hidden = true; document.body.classList.remove('heba-has-sticky-checkout'); return; }
 			bar.hidden = false;
 			document.body.classList.add('heba-has-sticky-checkout');
-			var sub = document.querySelector('.cart_totals .cart-subtotal td, .cart_totals .order-total td');
+			var sub = document.querySelector('.cart_totals .order-total td') || document.querySelector('.cart_totals .cart-subtotal td');
 			if (sub) {
 				document.getElementById('HebaStickyCheckoutTotal').innerHTML = sub.innerHTML;
+			}
+			// Remaining amount to free shipping (rendered in the summary by inc/cart-ux.php).
+			var fs = document.querySelector('.cart_totals .heba-freeship');
+			var fsOut = document.getElementById('HebaStickyFreeship');
+			if (fsOut) {
+				if (fs) {
+					fsOut.innerHTML = '<span class="heba-sticky-checkout__freetext"><span>' + fs.getAttribute('data-short') + '</span></span><span class="heba-sticky-checkout__freebar"><span style="width:' + parseInt(fs.getAttribute('data-pct'), 10) + '%"></span></span>';
+					fsOut.classList.toggle('is-done', fs.classList.contains('is-done'));
+					bar.classList.add('has-freeship');
+				} else {
+					fsOut.innerHTML = '';
+					bar.classList.remove('has-freeship');
+				}
 			}
 			if ('IntersectionObserver' in window) {
 				if (bar._io) { bar._io.disconnect(); }
