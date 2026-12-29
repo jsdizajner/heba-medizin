@@ -487,6 +487,8 @@
 }
 .woocommerce-cart td.product-quantity .quantity-button-wrapper .quantity input.qty {
 	order: 2;
+	min-height: 0 !important;
+	max-height: 100%;
 	flex: 1 1 auto;
 	width: 36px !important;
 	min-width: 0;
