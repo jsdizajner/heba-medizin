@@ -457,3 +457,6 @@
 	.woocommerce-cart table.woocommerce-cart-form__contents tbody tr.cart_item > td.product-name a { display: block; line-height: 1.35; }
 	.woocommerce-cart table.woocommerce-cart-form__contents tbody tr.cart_item > td.product-subtotal .amount { font-size: 16px; }
 }
+
+.heba-coupon .coupon-error-notice { margin: 8px 0 0 !important; font-size: 13px; color: #c0392b; }
+.heba-coupon #coupon_code.has-error { border-color: #c0392b !important; }

@@ -5,10 +5,19 @@
  */
 jQuery(function ($) {
 	var timer = null;
+	var autoUpdated = false;
 
 	function cleanup() {
 		// Only one #coupon_code may exist, WooCommerce's cart.js reads it by id.
-		$('.woocommerce-cart-form .cart-collaterals-wrap .coupon-wrap').remove();
+		// After a re-render WooCommerce puts the coupon error next to the first #coupon_code
+		// (Medizin's block), so move it to ours before removing Medizin's.
+		var $old = $('.woocommerce-cart-form .cart-collaterals-wrap .coupon-wrap');
+		var $err = $old.find('.coupon-error-notice');
+		if ($err.length) {
+			$('.heba-coupon').attr('open', true).find('.heba-coupon__form').after($err);
+			$('.heba-coupon #coupon_code').addClass('has-error').attr('aria-invalid', 'true');
+		}
+		$old.remove();
 	}
 
 	function scheduleUpdate() {
@@ -18,6 +27,7 @@ jQuery(function ($) {
 			var $btn = $form.find('[name="update_cart"]');
 			if (!$btn.length) { return; }
 			$form.addClass('is-updating');
+			autoUpdated = true;
 			$btn.prop('disabled', false).attr('aria-disabled', 'false').trigger('click');
 		}, 600);
 	}
@@ -45,5 +55,14 @@ jQuery(function ($) {
 		.on('updated_wc_div updated_cart_totals', function () {
 			$('.woocommerce-cart-form').removeClass('is-updating');
 			cleanup();
+		})
+		.on('updated_wc_div', function () {
+			// "Košík aktualizovaný." after every quantity change is noise when the update is automatic.
+			if (autoUpdated) {
+				$('.woocommerce-notices-wrapper .woocommerce-message').filter(function () {
+					return !$(this).find('a').length;
+				}).remove();
+				autoUpdated = false;
+			}
 		});
 });
