@@ -24,6 +24,7 @@
 	.woocommerce-cart .woocommerce-cart-form {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 380px;
+		grid-template-rows: auto 1fr;
 		column-gap: 40px;
 		align-items: start;
 	}
@@ -341,7 +342,7 @@
 	background: #fff !important;
 	color: var(--hc-ink) !important;
 }
-.heba-coupon__form .button {
+.woocommerce-cart .cart_totals .heba-coupon__form button.button {
 	flex: 0 0 auto;
 	height: 44px;
 	min-height: 0 !important;
@@ -353,7 +354,7 @@
 	color: var(--hc-blue) !important;
 	font-weight: 600;
 }
-.heba-coupon__form .button:hover { background: var(--hc-blue) !important; color: #fff !important; }
+.woocommerce-cart .cart_totals .heba-coupon__form button.button:hover { background: var(--hc-blue) !important; color: #fff !important; }
 
 /* Trust rows */
 .heba-cart-trust {
@@ -460,3 +461,13 @@
 
 .heba-coupon .coupon-error-notice { margin: 8px 0 0 !important; font-size: 13px; color: #c0392b; }
 .heba-coupon #coupon_code.has-error { border-color: #c0392b !important; }
+
+/* Applied coupon row: discount + small remove link */
+.woocommerce-cart .cart_totals table.shop_table .cart-discount td .amount { color: var(--hc-green-d) !important; }
+.woocommerce-cart .cart_totals .woocommerce-remove-coupon {
+	display: block;
+	font-size: 12px;
+	color: var(--hc-body) !important;
+	text-decoration: underline;
+}
+.woocommerce-cart .cart_totals .woocommerce-remove-coupon:hover { color: #c0392b !important; }

@@ -175,3 +175,10 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'heba-cart', $uri . '/assets/cart.css', array( 'heba-style' ), filemtime( $dir . '/assets/cart.css' ) );
 	wp_enqueue_script( 'heba-cart', $uri . '/assets/cart.js', array( 'jquery', 'wc-cart' ), filemtime( $dir . '/assets/cart.js' ), true );
 }, 20 );
+
+/**
+ * "[Odstrániť]" next to an applied coupon: drop the brackets (styled as a small link in assets/cart.css).
+ */
+add_filter( 'woocommerce_cart_totals_coupon_html', function ( $html ) {
+	return preg_replace( '/>\s*\[([^\]<]+)\]\s*<\/a>/u', '>$1</a>', $html );
+}, 20 );
