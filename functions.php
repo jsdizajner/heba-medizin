@@ -222,3 +222,8 @@ add_filter( 'woocommerce_available_variation', 'heba_medizin_add_variation_data'
  * Cart (mobile): "Prejsť do pokladne" bar above the bottom navigation
  */
 require __DIR__ . '/inc/cart-sticky-checkout.php';
+
+/**
+ * Cart page UX: summary, free-shipping progress, auto update, collapsed coupon (assets/cart.*)
+ */
+require __DIR__ . '/inc/cart-ux.php';
