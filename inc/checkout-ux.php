@@ -9,6 +9,9 @@
  *    are accepted) and a click on "Ďalej" with an invalid number shows the message at the field,
  *    scrolls to it and stops the step change.
  *
+ *    When other required fields of the step are empty too, the plugin validates the whole step
+ *    (all errors shown, scroll to the first one); our phone message is added on top.
+ *
  * 2) Order total next to the order button: the totals table is above the payment methods, so the
  *    COD fee changed the total out of view. The total is repeated right above the button.
  *    The payment block is a checkout fragment, so it refreshes on every update_checkout.
@@ -82,8 +85,12 @@ jQuery(function ($) {
 	});
 	$(document.body).on('blur', 'input[name="billing_phone"]', function () {
 		var $f = $(this);
-		if (isValid($f.val())) { $f.val(normalize($f.val())); }
-		check($f, false);
+		// Deferred: removing the error message on blur moves "Ďalej" up while the mouse button is
+		// still down, so the click landed next to it and the customer had to click twice.
+		setTimeout(function () {
+			if (isValid($f.val())) { $f.val(normalize($f.val())); }
+			check($f, false);
+		}, 250);
 	});
 
 	// Capture phase: runs before the multi-step plugin's own click handler.
@@ -95,6 +102,16 @@ jQuery(function ($) {
 		if (!$f.length || !$f.is(':visible')) { return; }
 		if (check($f, true)) {
 			$f.val(normalize($f.val()));
+			return;
+		}
+		// Other required fields in this step are empty: let the plugin validate the whole step, so the
+		// customer sees every missing field and lands on the first one, not only on the phone.
+		var $panel = $f.closest('.thwmsc-tab-panel');
+		var othersEmpty = $panel.find('.validate-required:visible').not($f.closest('.form-row')).filter(function () {
+			var $i = $(this).find('input, select, textarea').first();
+			return $i.length && !$i.is(':checkbox') && $.trim($i.val() || '') === '';
+		}).length > 0;
+		if (othersEmpty) {
 			return;
 		}
 		e.preventDefault();
@@ -129,3 +146,27 @@ add_action( 'woocommerce_review_order_before_submit', function () {
 	wc_cart_totals_order_total_html();
 	echo '</span></div>';
 } );
+
+
+/**
+ * GA4 UX events for the checkout steps (assets/checkout-tracking.js, event list in that file).
+ * Sent only to the GA4 property, through the gtag that Pixel Manager loads.
+ */
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! function_exists( 'is_checkout' ) || ! is_checkout() || is_order_received_page() || is_checkout_pay_page() ) {
+		return;
+	}
+	$dir = get_stylesheet_directory();
+	wp_enqueue_script(
+		'heba-checkout-tracking',
+		get_stylesheet_directory_uri() . '/assets/checkout-tracking.js',
+		array( 'jquery' ),
+		filemtime( $dir . '/assets/checkout-tracking.js' ),
+		true
+	);
+	wp_localize_script(
+		'heba-checkout-tracking',
+		'hebaCheckoutTracking',
+		array( 'measurementId' => apply_filters( 'heba_ga4_measurement_id', 'G-PJN3JVQLV0' ) )
+	);
+}, 30 );
