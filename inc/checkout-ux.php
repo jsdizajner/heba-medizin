@@ -182,3 +182,20 @@ add_action( 'wp_enqueue_scripts', function () {
 		array( 'measurementId' => apply_filters( 'heba_ga4_measurement_id', 'G-PJN3JVQLV0' ) )
 	);
 }, 30 );
+
+/**
+ * Country field: the shop sells to Slovakia only, so the country select has one option.
+ * The field stays in the form (GLS, SuperFaktúra and VAT need the value), it is only hidden
+ * from view. If more countries are allowed later, it shows again on its own.
+ */
+add_filter( 'woocommerce_form_field_args', function ( $args, $key ) {
+	if ( ! in_array( $key, array( 'billing_country', 'shipping_country' ), true ) || ! function_exists( 'WC' ) || ! WC()->countries ) {
+		return $args;
+	}
+	$allowed = 'shipping_country' === $key ? WC()->countries->get_shipping_countries() : WC()->countries->get_allowed_countries();
+	if ( 1 === count( $allowed ) ) {
+		$args['class']   = (array) ( $args['class'] ?? array() );
+		$args['class'][] = 'heba-field-hidden';
+	}
+	return $args;
+}, 20, 2 );
