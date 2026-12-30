@@ -107,8 +107,8 @@
 			$panel = $('form.checkout');
 		}
 		var sent = 0;
-		$panel.find('.form-row.woocommerce-invalid:visible').each(function () {
-			if (sent >= 6) {
+		$panel.find('.form-row.woocommerce-invalid:visible, .form-row.woocommerce-invalid-required-field:visible').each(function () {
+			if (sent >= 10) {
 				return false;
 			}
 			var $row = $(this);
