@@ -136,15 +136,27 @@ JS;
 /**
  * Order total right above the "Objednať s povinnosťou platby" button.
  */
-add_action( 'woocommerce_review_order_before_submit', function () {
+function heba_order_total_html() {
 	if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
-		return;
+		return '';
 	}
+	ob_start();
 	echo '<div class="heba-order-total">';
-	echo '<span class="heba-order-total__label">' . esc_html__( 'Celkom k úhrade', 'medizin' ) . '</span> ';
+	echo '<span class="heba-order-total__label">' . esc_html__( 'Spolu k úhrade (s DPH)', 'medizin' ) . '</span> ';
 	echo '<span class="heba-order-total__value">';
-	wc_cart_totals_order_total_html();
+	echo wp_kses_post( wc_price( (float) WC()->cart->get_total( 'edit' ) ) );
 	echo '</span></div>';
+	return ob_get_clean();
+}
+
+add_action( 'woocommerce_review_order_before_submit', function () {
+	echo heba_order_total_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+} );
+
+// The order button block is printed once (inc/checkout-steps.php), so its total needs its own refresh.
+add_filter( 'woocommerce_update_order_review_fragments', function ( $fragments ) {
+	$fragments['div.heba-order-total'] = heba_order_total_html();
+	return $fragments;
 } );
 
 

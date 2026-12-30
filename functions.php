@@ -22,6 +22,7 @@ require __DIR__ . '/inc/checkout-shipping.php';
  * Checkout: phone validation without a dead "Ďalej" button, order total above the order button
  */
 require __DIR__ . '/inc/checkout-ux.php';
+require __DIR__ . '/inc/checkout-steps.php';
 
 /**
  * Slovak fallbacks for untranslated WooCommerce / FiboSearch strings

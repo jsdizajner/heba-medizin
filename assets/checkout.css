@@ -1,0 +1,753 @@
+/*
+ * Checkout redesign (heba-medizin 1.12.0, inc/checkout-steps.php + assets/checkout.js).
+ * Figma "Pokladňa – UX": desktop 39:49 / 39:134 / 39:208, mobile 40:47 / 40:103 / 40:149.
+ * Form fields themselves come from assets/forms.css.
+ */
+
+.woocommerce-checkout {
+	--heba-co-ink: #1f2933;
+	--heba-co-muted: #545b66;
+	--heba-co-line: #d5d9df;
+	--heba-co-blue: #2b6fa8;
+	--heba-co-blue-bg: #e8f1fa;
+	--heba-co-green: #1d7f4e;
+	--heba-co-radius: 12px;
+}
+
+/* Things the new layout replaces ------------------------------------------------------------- */
+
+.woocommerce-checkout .woocommerce-form-coupon-toggle,
+.woocommerce-checkout form.checkout_coupon,
+.woocommerce-checkout .checkout-payment-info-heading,
+.woocommerce-checkout .thwmsc-tab-panel .woocommerce-checkout-review-order-table,
+.woocommerce-checkout #thwmsc-tab-panel-2 .thwmsc-tab-label.thwmsc-dot-format-label,
+.heba-co-hidden {
+	display: none !important;
+}
+
+/* Layout: steps left, summary right ---------------------------------------------------------- */
+
+.woocommerce-checkout .thwmsc-tab-panel-wrapper {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 360px;
+	column-gap: 40px;
+	align-items: start;
+}
+
+.woocommerce-checkout .thwmsc-tab-panel-wrapper > *,
+.woocommerce-checkout #thwmsc-tab-panels > *,
+.woocommerce-checkout #thwmsc-tab-panels form.checkout > * {
+	grid-column: 1;
+	min-width: 0;
+}
+
+.woocommerce-checkout #thwmsc-tab-panels,
+.woocommerce-checkout #thwmsc-tab-panels form.checkout {
+	display: contents;
+}
+
+.woocommerce-checkout #thwmsc-tab-panels form.checkout > .heba-co-summary {
+	grid-column: 2;
+	grid-row: 1 / span 20;
+	position: sticky;
+	top: 24px;
+}
+
+/* Cards ---------------------------------------------------------------------------------------- */
+
+.heba-co-card,
+.woocommerce-checkout #thwmsc-tab-panel-0 .thwmsc-tab-content {
+	background: #fff;
+	border: 1px solid var(--heba-co-line);
+	border-radius: var(--heba-co-radius);
+	padding: 28px;
+	margin: 0 0 24px;
+}
+
+.woocommerce-checkout #thwmsc-tab-panel-1 .thwmsc-tab-content,
+.woocommerce-checkout #thwmsc-tab-panel-2 .thwmsc-tab-content {
+	background: transparent !important;
+	border: 0 !important;
+	padding: 0 !important;
+}
+
+.heba-co-card__title,
+.woocommerce-checkout #thwmsc-tab-panel-0 h3 {
+	font-size: 24px !important;
+	line-height: 1.3 !important;
+	font-weight: 700 !important;
+	color: var(--heba-co-ink) !important;
+	margin: 0 0 20px !important;
+	text-transform: none !important;
+	letter-spacing: 0 !important;
+}
+
+/* Option cards: shipping (ul#shipping_method) and payment (ul.wc_payment_methods) -------------- */
+
+.woocommerce-checkout #shipping_method,
+.woocommerce-checkout ul.wc_payment_methods {
+	list-style: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	display: grid;
+	gap: 16px;
+	border: 0 !important;
+	background: transparent !important;
+}
+
+.woocommerce-checkout #shipping_method > li,
+.woocommerce-checkout ul.wc_payment_methods > li {
+	position: relative;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 1.5px solid #8c939e;
+	border-radius: var(--heba-co-radius);
+	background: #fff;
+	cursor: pointer;
+	list-style: none !important;
+}
+
+.woocommerce-checkout #shipping_method > li.is-selected,
+.woocommerce-checkout ul.wc_payment_methods > li.is-selected {
+	border: 2px solid var(--heba-co-blue);
+	background: var(--heba-co-blue-bg);
+}
+
+.woocommerce-checkout #shipping_method > li > input,
+.woocommerce-checkout ul.wc_payment_methods .payment_title > input {
+	position: absolute !important;
+	left: 20px;
+	top: 50%;
+	transform: translateY(-50%);
+	margin: 0 !important;
+	z-index: 1;
+}
+
+.woocommerce-checkout #shipping_method > li > label,
+.woocommerce-checkout ul.wc_payment_methods .payment_title > label {
+	display: block !important;
+	width: 100%;
+	margin: 0 !important;
+	padding: 18px 20px 18px 60px !important;
+	cursor: pointer;
+	font-size: 17px !important;
+	line-height: 1.4 !important;
+	color: var(--heba-co-ink) !important;
+	text-transform: none !important;
+	letter-spacing: 0 !important;
+	font-weight: 400 !important;
+}
+
+/* Medizin draws its own payment radio and image swap; the card does it now. */
+.woocommerce-checkout ul.wc_payment_methods .payment_title > label::before,
+.woocommerce-checkout ul.wc_payment_methods .payment_title > label::after,
+.woocommerce-checkout ul.wc_payment_methods .payment-image-wrap {
+	display: none !important;
+}
+
+.heba-co-opt {
+	display: grid;
+	grid-template-columns: 56px minmax(0, 1fr) auto;
+	align-items: center;
+	column-gap: 16px;
+}
+
+.heba-co-opt__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--heba-co-blue);
+}
+
+.heba-co-icon {
+	width: 32px;
+	height: 32px;
+}
+
+.heba-co-logo {
+	max-width: 56px;
+	height: auto;
+}
+
+.heba-co-opt__text {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.heba-co-opt__title {
+	font-weight: 600;
+	font-size: 18px;
+	color: var(--heba-co-ink);
+}
+
+.heba-co-opt__desc {
+	font-size: 15px;
+	line-height: 1.45;
+	color: var(--heba-co-muted);
+}
+
+.heba-co-opt__logos {
+	display: block;
+	margin-top: 8px;
+	max-width: 235px;
+	height: auto;
+}
+
+.heba-co-price {
+	font-weight: 600;
+	font-size: 18px;
+	color: var(--heba-co-ink);
+	white-space: nowrap;
+}
+
+.heba-co-price--free {
+	color: var(--heba-co-green);
+}
+
+.woocommerce-checkout ul.wc_payment_methods .payment_box {
+	margin: 0 20px 20px 60px !important;
+	padding: 0 !important;
+	background: transparent !important;
+	font-size: 15px;
+	color: var(--heba-co-muted);
+}
+
+.woocommerce-checkout ul.wc_payment_methods .payment_box::before {
+	display: none !important;
+}
+
+.woocommerce-checkout #shipping-in-form .package-name,
+.woocommerce-checkout #shipping-in-form .woocommerce-shipping-destination,
+.woocommerce-checkout #shipping-in-form .woocommerce-shipping-calculator {
+	display: none;
+}
+
+.woocommerce-checkout #payment {
+	background: transparent !important;
+	padding: 0 !important;
+	border: 0 !important;
+}
+
+/* Step 1: ship to a different address ----------------------------------------------------------- */
+
+.heba-co-ship-to {
+	margin: 8px 0 16px;
+}
+
+.heba-co-ship-to label {
+	font-size: 17px !important;
+}
+
+/* Step 3: review card and order button ------------------------------------------------------------ */
+
+.heba-co-review__row {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 16px;
+	padding: 12px 0;
+}
+
+.heba-co-review__row + .heba-co-review__row {
+	border-top: 1px solid var(--heba-co-line);
+}
+
+.heba-co-review h4 {
+	font-size: 17px;
+	font-weight: 700;
+	margin: 0 0 6px;
+	color: var(--heba-co-ink);
+}
+
+.heba-co-review p {
+	margin: 0 0 4px;
+	font-size: 17px;
+	line-height: 1.5;
+	color: var(--heba-co-ink);
+}
+
+.heba-co-link {
+	background: none !important;
+	border: 0 !important;
+	padding: 4px 0 !important;
+	min-height: 0 !important;
+	color: var(--heba-co-blue) !important;
+	font-size: 17px !important;
+	font-weight: 500 !important;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+	box-shadow: none !important;
+}
+
+.heba-co-card--submit .place-order {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.heba-co-card--submit .heba-order-total {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	background: var(--heba-co-blue-bg);
+	border-radius: 10px;
+	padding: 18px 20px;
+	margin: 20px 0 16px;
+	font-size: 20px;
+	font-weight: 700;
+	color: var(--heba-co-ink);
+}
+
+.heba-co-card--submit .heba-order-total__value {
+	font-size: 28px;
+	color: var(--heba-co-blue);
+}
+
+.heba-co-card--submit #place_order {
+	width: 100%;
+	min-height: 60px;
+	font-size: 20px !important;
+	font-weight: 700 !important;
+}
+
+/* Step buttons ------------------------------------------------------------------------------------- */
+
+.woocommerce-checkout .thwmsc-buttons {
+	display: flex !important;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap-reverse;
+	gap: 16px;
+	margin: 0 0 24px !important;
+}
+
+.woocommerce-checkout .thwmsc-buttons #action-next {
+	min-height: 56px;
+	padding: 0 32px !important;
+	font-size: 19px !important;
+	font-weight: 700 !important;
+	margin-left: auto;
+}
+
+.woocommerce-checkout .thwmsc-buttons #action-next.next-last {
+	display: none !important;
+}
+
+.woocommerce-checkout .thwmsc-buttons #action-prev {
+	background: none !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	color: var(--heba-co-blue) !important;
+	font-size: 17px !important;
+	font-weight: 500 !important;
+	padding: 8px 0 !important;
+	min-height: 0 !important;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.woocommerce-checkout .thwmsc-buttons #action-prev::before {
+	content: "← ";
+}
+
+.woocommerce-checkout .thwmsc-buttons #action-prev.prev-first {
+	display: none !important;
+}
+
+/* Stepper (desktop) -------------------------------------------------------------------------------- */
+
+.woocommerce-checkout #thwmsc-tabs a.thwmsc-completed {
+	cursor: pointer;
+}
+
+.woocommerce-checkout #thwmsc-tabs a.thwmsc-completed .thwmsc-tab-label {
+	color: var(--heba-co-green) !important;
+}
+
+.woocommerce-checkout #thwmsc-tabs a.thwmsc-completed .thwmsc-tab-label::after {
+	content: " (upraviť)";
+	font-weight: 400;
+	text-decoration: underline;
+}
+
+.heba-co-mobile-step {
+	display: none;
+}
+
+/* Summary --------------------------------------------------------------------------------------------- */
+
+.heba-co-summary {
+	background: #fff;
+	border: 1px solid var(--heba-co-line);
+	border-radius: var(--heba-co-radius);
+	color: var(--heba-co-ink);
+}
+
+.heba-co-summary.is-busy {
+	opacity: .6;
+	pointer-events: none;
+}
+
+.heba-co-summary__toggle {
+	display: none !important;
+}
+
+.heba-co-summary__body {
+	padding: 24px;
+}
+
+.heba-co-summary__title {
+	font-size: 24px !important;
+	font-weight: 700 !important;
+	margin: 0 0 16px !important;
+	text-transform: none !important;
+	letter-spacing: 0 !important;
+}
+
+.heba-co-summary__items {
+	list-style: none;
+	margin: 0 0 16px;
+	padding: 0;
+	display: grid;
+	gap: 12px;
+}
+
+.heba-co-summary__item {
+	display: grid;
+	grid-template-columns: 56px minmax(0, 1fr) auto;
+	gap: 12px;
+	align-items: start;
+	font-size: 16px;
+	line-height: 1.4;
+}
+
+.heba-co-summary__thumb img {
+	width: 56px;
+	height: 56px;
+	object-fit: contain;
+	border-radius: 8px;
+	background: #f4f6f8;
+}
+
+.heba-co-summary__qty {
+	display: block;
+	font-size: 14px;
+	color: var(--heba-co-muted);
+}
+
+.heba-co-summary__line {
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.heba-co-summary__rows {
+	margin: 0;
+	border-top: 1px solid var(--heba-co-line);
+	padding-top: 12px;
+}
+
+.heba-co-summary__row {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 6px 0;
+	font-size: 17px;
+}
+
+.heba-co-summary__row dt,
+.heba-co-summary__row dd {
+	margin: 0;
+	font-weight: 400;
+}
+
+.heba-co-summary__row--discount dd {
+	color: var(--heba-co-green);
+}
+
+.heba-co-summary__row--total {
+	margin-top: 6px;
+	padding-top: 12px;
+	border-top: 1px solid var(--heba-co-line);
+}
+
+.heba-co-summary__row--total dt {
+	font-weight: 700;
+	font-size: 19px;
+}
+
+.heba-co-summary__row--total dd {
+	font-weight: 700;
+	font-size: 24px;
+}
+
+/* Step 1 shows "v ďalšom kroku" / "Spolu zatiaľ", later steps the real numbers. */
+.heba-co-when-step-0 {
+	display: none;
+}
+
+body.heba-co-step-0 .heba-co-when-step-0 {
+	display: inline;
+}
+
+body.heba-co-step-0 .heba-co-when-later {
+	display: none !important;
+}
+
+.heba-co-summary__note {
+	margin: 12px 0 4px;
+	font-size: 14px;
+	color: var(--heba-co-muted);
+}
+
+.heba-co-summary__edit {
+	font-size: 17px;
+	color: var(--heba-co-blue);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* Coupon (same parts as the cart) */
+.heba-co-coupon {
+	margin-top: 12px;
+}
+
+.heba-co-coupon__toggle {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 8px;
+	font-size: 16px !important;
+}
+
+.heba-co-coupon__toggle .heba-co-icon,
+.heba-co-coupon__chip .heba-co-icon {
+	width: 18px;
+	height: 18px;
+}
+
+.heba-co-coupon__panel:not([hidden]) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+.heba-co-coupon__panel .input-text {
+	min-height: 48px !important;
+}
+
+.heba-co-coupon__apply {
+	min-height: 48px;
+	padding: 0 18px !important;
+}
+
+.heba-co-coupon__msg {
+	grid-column: 1 / -1;
+	font-size: 15px;
+}
+
+.heba-co-coupon__msg.is-error {
+	color: #c62828;
+}
+
+.heba-co-coupon__msg.is-ok {
+	color: var(--heba-co-green);
+}
+
+.heba-co-coupon__chips {
+	list-style: none;
+	margin: 0 0 8px;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.heba-co-coupon__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 6px 6px 12px;
+	border-radius: 999px;
+	background: var(--heba-co-blue-bg);
+	color: var(--heba-co-blue);
+	font-weight: 600;
+	font-size: 15px;
+}
+
+.heba-co-coupon__remove {
+	width: 32px;
+	height: 32px;
+	min-height: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 50% !important;
+	background: #fff !important;
+	color: var(--heba-co-ink) !important;
+	font-size: 18px !important;
+	line-height: 1 !important;
+	cursor: pointer;
+}
+
+/* Mobile and tablet ------------------------------------------------------------------------------- */
+
+@media (max-width: 991px) {
+	.woocommerce-checkout .thwmsc-tab-panel-wrapper {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.woocommerce-checkout #thwmsc-tab-panels form.checkout > .heba-co-summary {
+		grid-column: 1;
+		grid-row: auto;
+		order: -1;
+		position: static;
+		margin: 0 0 20px;
+	}
+
+	.woocommerce-checkout .thwmsc-tab-panel-wrapper > .woocommerce-NoticeGroup,
+	.woocommerce-checkout #thwmsc-tab-panels > .woocommerce-NoticeGroup {
+		order: -2;
+	}
+
+	.heba-co-summary {
+		background: var(--heba-co-blue-bg);
+		border: 0;
+	}
+
+	.heba-co-summary__toggle {
+		display: flex !important;
+		width: 100%;
+		justify-content: space-between;
+		align-items: center;
+		gap: 12px;
+		padding: 16px !important;
+		min-height: 56px;
+		background: transparent !important;
+		border: 0 !important;
+		color: var(--heba-co-ink) !important;
+		font-size: 17px !important;
+		font-weight: 600 !important;
+		text-align: left;
+		box-shadow: none !important;
+	}
+
+	.heba-co-summary__toggle-label::after {
+		content: " ▾";
+	}
+
+	.heba-co-summary.is-open .heba-co-summary__toggle-label::after {
+		content: " ▴";
+	}
+
+	.heba-co-summary__toggle-total {
+		font-size: 20px;
+		font-weight: 700;
+		color: var(--heba-co-blue);
+	}
+
+	.heba-co-summary__body {
+		display: none;
+		background: #fff;
+		border-radius: 0 0 var(--heba-co-radius) var(--heba-co-radius);
+		padding: 16px;
+	}
+
+	.heba-co-summary.is-open .heba-co-summary__body {
+		display: block;
+	}
+
+	.heba-co-summary__title {
+		display: none;
+	}
+
+	/* "Krok 2 z 3" instead of the three-label stepper */
+	.woocommerce-checkout #thwmsc-tabs {
+		display: none !important;
+	}
+
+	.heba-co-mobile-step {
+		display: block;
+		margin: 0 0 16px;
+	}
+
+	.heba-co-mobile-step__count {
+		margin: 0;
+		font-size: 15px;
+		color: var(--heba-co-muted);
+	}
+
+	.heba-co-mobile-step__title {
+		margin: 2px 0 10px;
+		font-size: 24px;
+		font-weight: 700;
+		color: var(--heba-co-ink);
+	}
+
+	.heba-co-mobile-step__bar {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: 1fr;
+		gap: 4px;
+	}
+
+	.heba-co-mobile-step__bar span {
+		height: 6px;
+		border-radius: 3px;
+		background: var(--heba-co-line);
+	}
+
+	.heba-co-mobile-step__bar span.is-done {
+		background: var(--heba-co-green);
+	}
+
+	.heba-co-mobile-step__bar span.is-active {
+		background: var(--heba-co-blue);
+	}
+
+	.heba-co-card,
+	.woocommerce-checkout #thwmsc-tab-panel-0 .thwmsc-tab-content {
+		padding: 20px 16px;
+	}
+
+	.heba-co-card__title,
+	.woocommerce-checkout #thwmsc-tab-panel-0 h3 {
+		font-size: 21px !important;
+	}
+
+	.woocommerce-checkout #shipping_method > li > label,
+	.woocommerce-checkout ul.wc_payment_methods .payment_title > label {
+		padding: 16px 14px 16px 52px !important;
+	}
+
+	.woocommerce-checkout #shipping_method > li > input,
+	.woocommerce-checkout ul.wc_payment_methods .payment_title > input {
+		left: 16px;
+	}
+
+	.heba-co-opt {
+		grid-template-columns: 40px minmax(0, 1fr) auto;
+		column-gap: 12px;
+	}
+
+	.heba-co-logo {
+		max-width: 44px;
+	}
+
+	.heba-co-opt__logos {
+		max-width: 170px;
+	}
+
+	.woocommerce-checkout .thwmsc-buttons {
+		flex-direction: column-reverse;
+		align-items: stretch;
+	}
+
+	.woocommerce-checkout .thwmsc-buttons #action-next {
+		width: 100%;
+		margin-left: 0;
+	}
+
+	.woocommerce-checkout .thwmsc-buttons #action-prev {
+		align-self: flex-start;
+	}
+}
