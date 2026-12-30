@@ -1,68 +1,72 @@
 <?php
 /**
- * Output a single payment method
+ * Output a single payment method (heba-medizin).
  *
- * This template can be overridden by copying it to yourtheme/woocommerce/checkout/payment-method.php.
+ * Card layout from Figma "Pokladňa – UX": radio, icon, title + short description, price on the right.
+ * Card payment shows the same logo strip as the footer (Besteron, Visa, Mastercard, Apple Pay, Google Pay).
+ * The gateway's own fields (if any) stay in .payment_box below the card.
  *
- * HOWEVER, on occasion WooCommerce will need to update template files and you
- * (the theme developer) will need to copy the new files to your theme to
- * maintain compatibility. We try to do this as little as possible, but it does
- * happen. When this occurs the version of the template file will be bumped and
- * the readme will list any important changes.
- *
- * @see         https://docs.woocommerce.com/document/template-structure/
- * @package     WooCommerce/Templates
- * @version     3.5.0
+ * @see     https://woocommerce.com/document/template-structure/
+ * @package WooCommerce\Templates
+ * @version 3.5.0
  */
 
 defined( 'ABSPATH' ) || exit;
-?>
-<li class="wc_payment_method payment_method_<?php echo esc_attr( $gateway->id ); ?>">
-	<div class="payment_title">
-		<input id="payment_method_<?php echo esc_attr( $gateway->id ); ?>" type="radio" class="input-radio"
-		       name="payment_method"
-		       value="<?php echo esc_attr( $gateway->id ); ?>" <?php checked( $gateway->chosen, true ); ?>
-		       data-order_button_text="<?php echo esc_attr( $gateway->order_button_text ); ?>"/>
 
-		<label for="payment_method_<?php echo esc_attr( $gateway->id ); ?>">
-			<span class="payment-image-wrap">
-				<?php if ( $gateway instanceof WC_Gateway_Paypal ) : ?>
-					<img src="<?php echo MEDIZIN_THEME_IMAGE_URI . '/payments/paypal.png' ?>"
-					     alt="<?php esc_attr_e( 'Paypal', 'medizin' ); ?>" class="payment-image payment-image-normal">
-					<img src="<?php echo MEDIZIN_THEME_IMAGE_URI . '/payments/paypal-active.png' ?>"
-					     alt="<?php esc_attr_e( 'Paypal', 'medizin' ); ?>" class="payment-image payment-image-active">
-				<?php elseif ( $gateway instanceof WC_Gateway_COD ) : ?>
-					<img src="<?php echo MEDIZIN_THEME_IMAGE_URI . '/payments/cash-on-delivery.png' ?>"
-					     alt="<?php esc_attr_e( 'Cash', 'medizin' ); ?>" class="payment-image payment-image-normal">
-					<img src="<?php echo MEDIZIN_THEME_IMAGE_URI . '/payments/cash-on-delivery-active.png' ?>"
-					     alt="<?php esc_attr_e( 'Cash', 'medizin' ); ?>" class="payment-image payment-image-active">
-				<?php elseif ( $gateway instanceof WC_Gateway_BACS ) : ?>
-					<img src="<?php echo MEDIZIN_THEME_IMAGE_URI . '/payments/direct-bank.png' ?>"
-					     alt="<?php esc_attr_e( 'Direct Bank', 'medizin' ); ?>" class="payment-image payment-image-normal">
-					<img src="<?php echo MEDIZIN_THEME_IMAGE_URI . '/payments/direct-bank-active.png' ?>"
-					     alt="<?php esc_attr_e( 'Direct Bank', 'medizin' ); ?>" class="payment-image payment-image-active">
-				<?php elseif ( $gateway instanceof WC_Gateway_Cheque ) : ?>
-					<img src="<?php echo MEDIZIN_THEME_IMAGE_URI . '/payments/check-payments.png'; ?>"
-					     alt="<?php esc_attr_e( 'Check Payments', 'medizin' ); ?>"
-					     class="payment-image payment-image-normal">
-					<img src="<?php echo MEDIZIN_THEME_IMAGE_URI . '/payments/check-payments-active.png'; ?>"
-					     alt="<?php esc_attr_e( 'Direct Bank', 'medizin' ); ?>" class="payment-image payment-image-active">
-				<?php elseif ( $gateway instanceof WC_Gateway_Stripe ) : ?>
-					<img src="<?php echo MEDIZIN_THEME_IMAGE_URI . '/payments/credit.png'; ?>"
-					     alt="<?php esc_attr_e( 'Credit', 'medizin' ); ?>"
-					     class="payment-image payment-image-normal">
-					<img src="<?php echo MEDIZIN_THEME_IMAGE_URI . '/payments/credit-active.png'; ?>"
-					     alt="<?php esc_attr_e( 'Credit', 'medizin' ); ?>" class="payment-image payment-image-active">
-				<?php else: ?>
-					<?php echo wp_kses_post( $gateway->get_icon() ); /* phpcs:ignore WordPress.XSS.EscapeOutput.OutputNotEscaped */ ?>
-				<?php endif; ?>
+$heba_id   = $gateway->id;
+$heba_icon = 'card';
+$heba_fee  = 0.0;
+$heba_desc = '';
+$heba_title = '';
+
+if ( 'cod' === $heba_id ) {
+	// Text and fee follow the chosen delivery; the fee is charged only for the GLS courier (heba-core).
+	$heba_delivery = function_exists( 'heba_co_chosen_delivery' ) ? heba_co_chosen_delivery() : 'courier';
+	$heba_icon     = 'cod';
+	$heba_fee      = ( 'courier' === $heba_delivery && defined( 'HEBA_COD_FEE_GROSS' ) ) ? (float) HEBA_COD_FEE_GROSS : 0.0;
+	if ( 'pickup' === $heba_delivery ) {
+		$heba_title = __( 'Platba pri vyzdvihnutí', 'medizin' );
+		$heba_desc  = __( 'Zaplatíte v predajni v hotovosti alebo kartou.', 'medizin' );
+	} elseif ( 'parcel' === $heba_delivery ) {
+		$heba_desc = __( 'Zaplatíte pri prevzatí v ParcelShope alebo boxe.', 'medizin' );
+	} else {
+		$heba_desc = __( 'Zaplatíte kuriérovi pri prevzatí.', 'medizin' );
+	}
+} elseif ( 'bacs' === $heba_id ) {
+	$heba_icon = 'bank';
+	$heba_desc = __( 'Objednávku odošleme, keď príde platba (zvyčajne do 2 pracovných dní).', 'medizin' );
+} elseif ( false !== strpos( $heba_id, 'besteron' ) ) {
+	$heba_desc = __( 'Zaplatíte hneď kartou alebo mobilom.', 'medizin' );
+}
+if ( '' === $heba_desc ) {
+	$heba_desc = wp_strip_all_tags( $gateway->get_description() );
+}
+
+$heba_strip = ( 'card' === $heba_icon && function_exists( 'heba_co_upload_url' ) ) ? heba_co_upload_url( '2023/12/Card-pay_light-background_horizontal-1.png' ) : '';
+?>
+<li class="wc_payment_method payment_method_<?php echo esc_attr( $heba_id ); ?>">
+	<div class="payment_title">
+		<input id="payment_method_<?php echo esc_attr( $heba_id ); ?>" type="radio" class="input-radio"
+			name="payment_method"
+			value="<?php echo esc_attr( $heba_id ); ?>" <?php checked( $gateway->chosen, true ); ?>
+			data-order_button_text="<?php echo esc_attr( $gateway->order_button_text ); ?>"/>
+
+		<label for="payment_method_<?php echo esc_attr( $heba_id ); ?>">
+			<span class="heba-co-opt">
+				<span class="heba-co-opt__icon"><?php echo function_exists( 'heba_co_icon' ) ? heba_co_icon( $heba_icon ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+				<span class="heba-co-opt__text">
+					<span class="heba-co-opt__title"><?php echo $heba_title ? esc_html( $heba_title ) : wp_kses_post( $gateway->get_title() ); ?></span>
+					<span class="heba-co-opt__desc"><?php echo esc_html( $heba_desc ); ?></span>
+					<?php if ( $heba_strip ) : ?>
+						<img class="heba-co-opt__logos" src="<?php echo esc_url( $heba_strip ); ?>" alt="<?php esc_attr_e( 'Besteron, Visa, Mastercard, Maestro, Apple Pay, Google Pay', 'medizin' ); ?>" width="235" height="33" loading="lazy">
+					<?php endif; ?>
+				</span>
+				<?php echo function_exists( 'heba_co_price_label' ) ? heba_co_price_label( $heba_fee, true ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</span>
-			<?php echo wp_kses_post( $gateway->get_title() ); /* phpcs:ignore WordPress.XSS.EscapeOutput.OutputNotEscaped */ ?>
 		</label>
 	</div>
-	<?php if ( $gateway->has_fields() || $gateway->get_description() ) : ?>
-		<div class="payment_box payment_method_<?php echo esc_attr( $gateway->id ); ?>"
-		     <?php if ( ! $gateway->chosen ) : /* phpcs:ignore Squiz.ControlStructures.ControlSignature.NewlineAfterOpenBrace */ ?>style="display:none;"<?php endif; /* phpcs:ignore Squiz.ControlStructures.ControlSignature.NewlineAfterOpenBrace */ ?>>
+	<?php if ( $gateway->has_fields() ) : ?>
+		<div class="payment_box payment_method_<?php echo esc_attr( $heba_id ); ?>" <?php if ( ! $gateway->chosen ) : /* phpcs:ignore Squiz.ControlStructures.ControlSignature.NewlineAfterOpenBrace */ ?>style="display:none;"<?php endif; /* phpcs:ignore Squiz.ControlStructures.ControlSignature.NewlineAfterOpenBrace */ ?>>
 			<?php $gateway->payment_fields(); ?>
 		</div>
 	<?php endif; ?>
