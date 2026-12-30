@@ -237,3 +237,9 @@
 :is(.woocommerce, .woocommerce-page) form .form-row {
 	margin-bottom: 24px;
 }
+
+/* Country with a single allowed country (SK): kept in the form, hidden from view (1.12.5). */
+.woocommerce form .form-row.heba-field-hidden,
+.form-row.heba-field-hidden {
+	display: none !important;
+}
