@@ -37,6 +37,9 @@ function heba_sk_fallback_for( $text, $domain ) {
 			'Products search'                             => 'Vyhľadávanie produktov',
 			'Product quantity'                            => 'Množstvo',
 			'%s quantity'                                 => '%s – množstvo',
+			// Môj účet (hosť): registrácia WooCommerce, prihlásenie prístupovým kľúčom Wordfence.
+			'A link to set a new password will be sent to your email address.' => 'Na váš e-mail vám pošleme odkaz na nastavenie hesla.',
+			'Log In with a Passkey'                       => 'Prihlásiť sa prístupovým kľúčom',
 		);
 	}
 	if ( isset( $map[ $text ] ) ) {
@@ -48,6 +51,10 @@ function heba_sk_fallback_for( $text, $domain ) {
 	}
 	if ( 'ajax-search-for-woocommerce' === $domain && 'in' === $text ) {
 		return 'v';
+	}
+	// Oddeľovač medzi prihlásením heslom a prístupovým kľúčom (Wordfence Login Security).
+	if ( 'or' === $text && 0 === strpos( (string) $domain, 'wordfence' ) ) {
+		return 'alebo';
 	}
 	if ( 'ajax-search-for-woocommerce' === $domain && 'Search' === $text ) {
 		return 'Hľadať';
