@@ -20,7 +20,7 @@ if (!empty($slides)) { ?>
 <div class="container d-none d-md-block">
     <div class="row">
         <div class="col-md-12">
-            <section class="splide" aria-label="Image Slider" id="slider1">
+            <section class="splide" aria-label="Bannery" id="slider1">
                 <div class="splide__track">
                     <ul class="splide__list">
                         <?php
@@ -43,7 +43,7 @@ if (!empty($slides)) { ?>
 <div class="container-fluid d-sm-block d-md-none">
     <div class="row no-gutters p-0 m-0">
         <div class="col-sm-12">
-            <section class="splide" aria-label="Image Slider" id="slider2">
+            <section class="splide" aria-label="Bannery" id="slider2">
                 <div class="splide__track">
                     <ul class="splide__list">
                         <?php
@@ -63,7 +63,22 @@ if (!empty($slides)) { ?>
 </div>
 
     <script>
+        const heba_splide_i18n = {
+            prev: 'Predchádzajúci banner',
+            next: 'Ďalší banner',
+            first: 'Prejsť na prvý banner',
+            last: 'Prejsť na posledný banner',
+            slideX: 'Prejsť na banner %s',
+            pageX: 'Prejsť na stranu %s',
+            play: 'Spustiť prehrávanie',
+            pause: 'Pozastaviť prehrávanie',
+            carousel: 'karusel',
+            select: 'Vyberte banner',
+            slide: 'banner',
+            slideLabel: '%s z %s',
+        };
         const splide = new Splide('#slider1', {
+            i18n   : heba_splide_i18n,
             type   : 'loop',
             autoplay: true,
             interval: 5000,
@@ -71,6 +86,7 @@ if (!empty($slides)) { ?>
         splide.mount();
 
         const splideM = new Splide('#slider2', {
+            i18n   : heba_splide_i18n,
             type   : 'loop',
             mediaQuery: 'max',
             breakpoints: {

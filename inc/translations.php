@@ -24,6 +24,19 @@ function heba_sk_fallback_for( $text, $domain ) {
 			'Showing %1$d&ndash;%2$d of %3$d result'      => 'Zobrazené %1$d&ndash;%2$d z %3$d produktov',
 			'Showing %1$d&ndash;%2$d of %3$d results'     => 'Zobrazené %1$d&ndash;%2$d z %3$d produktov',
 			"Showing %1\$d\u{2013}%2\$d of %3\$d results" => "Zobrazené %1\$d\u{2013}%2\$d z %3\$d produktov",
+			// Aktívne filtre nad zoznamom produktov (rodičovská téma Medizin, blok .medizin-active-filters).
+			'Active filters'                              => 'Aktívne filtre',
+			'Active filters:'                             => 'Aktívne filtre:',
+			'Clear all'                                   => 'Zrušiť všetky',
+			'Remove filter'                               => 'Zrušiť filter',
+			'Remove filter %s'                            => 'Zrušiť filter %s',
+			'Remove filter: %s'                           => 'Zrušiť filter: %s',
+			'Remove filter %1$s %2$s'                     => 'Zrušiť filter %1$s %2$s',
+			'Remove filter %1$s: %2$s'                    => 'Zrušiť filter %1$s: %2$s',
+			// Popisy pre čítačky obrazovky (FiboSearch, pole množstva WooCommerce).
+			'Products search'                             => 'Vyhľadávanie produktov',
+			'Product quantity'                            => 'Množstvo',
+			'%s quantity'                                 => '%s – množstvo',
 		);
 	}
 	if ( isset( $map[ $text ] ) ) {
@@ -35,6 +48,9 @@ function heba_sk_fallback_for( $text, $domain ) {
 	}
 	if ( 'ajax-search-for-woocommerce' === $domain && 'in' === $text ) {
 		return 'v';
+	}
+	if ( 'ajax-search-for-woocommerce' === $domain && 'Search' === $text ) {
+		return 'Hľadať';
 	}
 	return null;
 }
@@ -113,3 +129,25 @@ add_filter( 'gettext', function ( $translation, $text, $domain ) {
 add_filter( 'woocommerce_reset_variations_link', function ( $html ) {
 	return str_replace( '>Clear<', '>Zrušiť výber<', $html );
 }, 20 );
+
+/**
+ * Active filters block of the parent theme Medizin: fallback when its strings do not go
+ * through gettext (hardcoded in the template). Runs on the rendered HTML of product lists only.
+ */
+add_action( 'template_redirect', function () {
+	if ( is_admin() || wp_doing_ajax() || ! ( is_shop() || is_product_taxonomy() || is_search() ) ) {
+		return;
+	}
+	ob_start( function ( $html ) {
+		if ( false === strpos( $html, 'medizin-active-filters' ) ) {
+			return $html;
+		}
+		return strtr( $html, array(
+			'aria-label="Active filters"'                => 'aria-label="Aktívne filtre"',
+			'>Active filters:<'                          => '>Aktívne filtre:<',
+			'class="active-filters-clear">Clear all<'    => 'class="active-filters-clear">Zrušiť všetky<',
+			'aria-label="Remove filter '                 => 'aria-label="Zrušiť filter ',
+			'title="Remove filter '                      => 'title="Zrušiť filter ',
+		) );
+	} );
+}, 1 );
