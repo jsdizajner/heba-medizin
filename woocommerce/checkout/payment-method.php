@@ -26,7 +26,7 @@ if ( 'cod' === $heba_id ) {
 	$heba_fee      = ( 'courier' === $heba_delivery && defined( 'HEBA_COD_FEE_GROSS' ) ) ? (float) HEBA_COD_FEE_GROSS : 0.0;
 	if ( 'pickup' === $heba_delivery ) {
 		$heba_title = __( 'Platba pri vyzdvihnutí', 'medizin' );
-		$heba_desc  = __( 'Zaplatíte v predajni pri prevzatí tovaru.', 'medizin' );
+		$heba_desc  = __( 'Zaplatíte v predajni v hotovosti alebo kartou.', 'medizin' );
 	} elseif ( 'parcel' === $heba_delivery ) {
 		$heba_desc = __( 'Zaplatíte pri prevzatí v ParcelShope alebo boxe.', 'medizin' );
 	} else {
