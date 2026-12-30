@@ -189,6 +189,11 @@ add_action( 'wp_enqueue_scripts', function () {
  * from view. If more countries are allowed later, it shows again on its own.
  */
 add_filter( 'woocommerce_form_field_args', function ( $args, $key ) {
+	// A field set to full width (form-row-wide) must not also float as a half (another plugin adds
+	// form-row-last to the e-mail). Otherwise e-mail as the first field sits next to the first name.
+	if ( ! empty( $args['class'] ) && in_array( 'form-row-wide', (array) $args['class'], true ) ) {
+		$args['class'] = array_values( array_diff( (array) $args['class'], array( 'form-row-first', 'form-row-last' ) ) );
+	}
 	if ( ! in_array( $key, array( 'billing_country', 'shipping_country' ), true ) || ! function_exists( 'WC' ) || ! WC()->countries ) {
 		return $args;
 	}
