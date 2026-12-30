@@ -125,7 +125,8 @@
 
 :is(.woocommerce, .woocommerce-page) form .form-row .description,
 :is(.woocommerce, .woocommerce-page) form .form-row .woocommerce-input-wrapper + .description,
-.woocommerce-OrderWithdrawalForm .woocommerce-order-withdrawal-content__note {
+.woocommerce-OrderWithdrawalForm .woocommerce-order-withdrawal-content__note,
+.woocommerce-EditAccountForm .form-row > span > em {
 	display: block;
 	margin-top: 6px;
 	color: var(--heba-form-muted) !important;
@@ -138,7 +139,12 @@
 :is(.woocommerce, .woocommerce-page) form .form-row.woocommerce-invalid input[type="password"],
 :is(.woocommerce, .woocommerce-page) form .form-row.woocommerce-invalid select,
 :is(.woocommerce, .woocommerce-page) form .form-row.woocommerce-invalid textarea,
-:is(.woocommerce, .woocommerce-page) form .form-row.woocommerce-invalid .select2-selection--single {
+:is(.woocommerce, .woocommerce-page) form .form-row.woocommerce-invalid .select2-selection--single,
+:is(.woocommerce, .woocommerce-page) form .form-row.woocommerce-invalid-required-field input.input-text,
+:is(.woocommerce, .woocommerce-page) form .form-row.woocommerce-invalid-required-field input[type="password"],
+:is(.woocommerce, .woocommerce-page) form .form-row.woocommerce-invalid-required-field select,
+:is(.woocommerce, .woocommerce-page) form .form-row.woocommerce-invalid-required-field textarea,
+:is(.woocommerce, .woocommerce-page) form .form-row.woocommerce-invalid-required-field .select2-selection--single {
 	border: 2px solid var(--heba-form-error) !important;
 }
 
