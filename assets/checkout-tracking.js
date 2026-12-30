@@ -129,13 +129,39 @@
 		}
 		var from = activeIndex();
 		current = from;
-		// Validation is AJAX in the plugin. If the step did not change after a moment, report errors.
-		setTimeout(function () {
-			if (activeIndex() === from) {
-				reportInvalid(from);
-			}
-		}, 1800);
+		pendingFrom = from;
+		// Validation is AJAX in the plugin (thwmsc_step_validation): report after it answers.
+		// Fallback for a slow or missing response: check once after 6 s.
+		clearTimeout(pendingTimer);
+		pendingTimer = setTimeout(function () { settle(); }, 6000);
 	}, true);
+
+	var pendingFrom = null;
+	var pendingTimer = null;
+
+	function settle() {
+		if (pendingFrom === null) {
+			return;
+		}
+		var from = pendingFrom;
+		pendingFrom = null;
+		clearTimeout(pendingTimer);
+		if (activeIndex() === from) {
+			reportInvalid(from);
+		}
+	}
+
+	$(document).ajaxComplete(function (e, xhr, settings) {
+		if (pendingFrom === null) {
+			return;
+		}
+		var data = settings && typeof settings.data === 'string' ? settings.data : '';
+		if (data.indexOf('thwmsc_step_validation') === -1) {
+			return;
+		}
+		// Let the plugin mark the fields and switch the step first.
+		setTimeout(settle, 400);
+	});
 
 	// --- Shipping and payment choices (only real clicks, not the default selection) ---------------
 
