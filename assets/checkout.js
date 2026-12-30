@@ -47,7 +47,7 @@
 		if (next) {
 			$('#action-next').text(next);
 		}
-		$('#action-prev').text(prev || '').toggleClass('heba-co-hidden', !prev);
+		$('#action-prev').text(prev ? '← ' + prev : '').toggleClass('heba-co-hidden', !prev);
 
 		var $label = $('#step-' + step + ' .thwmsc-tab-label').clone();
 		$label.find('.thwmsc-index, .dashicons').remove();

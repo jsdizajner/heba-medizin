@@ -142,6 +142,10 @@
 	height: auto !important;
 	min-height: 0 !important;
 	margin: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	background: transparent !important;
 	padding: 18px 20px 18px 60px !important;
 	cursor: pointer;
 	font-size: 17px !important;
@@ -370,8 +374,17 @@
 	text-underline-offset: 3px;
 }
 
-.woocommerce-checkout .thwmsc-buttons #action-prev::before {
-	content: "← ";
+/* Medizin tm-button paints its fill with ::before/::after; the back link has none. */
+.woocommerce-checkout .thwmsc-buttons #action-prev::before,
+.woocommerce-checkout .thwmsc-buttons #action-prev::after {
+	display: none !important;
+	content: none !important;
+}
+
+.woocommerce-checkout .thwmsc-buttons #action-prev:hover,
+.woocommerce-checkout .thwmsc-buttons #action-prev:focus {
+	background: none !important;
+	color: #235b8a !important;
 }
 
 .woocommerce-checkout .thwmsc-buttons #action-prev.prev-first {
