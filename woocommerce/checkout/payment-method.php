@@ -17,11 +17,21 @@ $heba_id   = $gateway->id;
 $heba_icon = 'card';
 $heba_fee  = 0.0;
 $heba_desc = '';
+$heba_title = '';
 
 if ( 'cod' === $heba_id ) {
-	$heba_icon = 'cod';
-	$heba_fee  = defined( 'HEBA_COD_FEE_GROSS' ) ? (float) HEBA_COD_FEE_GROSS : 0.0;
-	$heba_desc = __( 'Zaplatíte kuriérovi pri prevzatí.', 'medizin' );
+	// Text and fee follow the chosen delivery; the fee is charged only for the GLS courier (heba-core).
+	$heba_delivery = function_exists( 'heba_co_chosen_delivery' ) ? heba_co_chosen_delivery() : 'courier';
+	$heba_icon     = 'cod';
+	$heba_fee      = ( 'courier' === $heba_delivery && defined( 'HEBA_COD_FEE_GROSS' ) ) ? (float) HEBA_COD_FEE_GROSS : 0.0;
+	if ( 'pickup' === $heba_delivery ) {
+		$heba_title = __( 'Platba pri vyzdvihnutí', 'medizin' );
+		$heba_desc  = __( 'Zaplatíte v predajni pri prevzatí tovaru.', 'medizin' );
+	} elseif ( 'parcel' === $heba_delivery ) {
+		$heba_desc = __( 'Zaplatíte pri prevzatí v ParcelShope alebo boxe.', 'medizin' );
+	} else {
+		$heba_desc = __( 'Zaplatíte kuriérovi pri prevzatí.', 'medizin' );
+	}
 } elseif ( 'bacs' === $heba_id ) {
 	$heba_icon = 'bank';
 	$heba_desc = __( 'Objednávku odošleme, keď príde platba (zvyčajne do 2 pracovných dní).', 'medizin' );
@@ -45,7 +55,7 @@ $heba_strip = ( 'card' === $heba_icon && function_exists( 'heba_co_upload_url' )
 			<span class="heba-co-opt">
 				<span class="heba-co-opt__icon"><?php echo function_exists( 'heba_co_icon' ) ? heba_co_icon( $heba_icon ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				<span class="heba-co-opt__text">
-					<span class="heba-co-opt__title"><?php echo wp_kses_post( $gateway->get_title() ); ?></span>
+					<span class="heba-co-opt__title"><?php echo $heba_title ? esc_html( $heba_title ) : wp_kses_post( $gateway->get_title() ); ?></span>
 					<span class="heba-co-opt__desc"><?php echo esc_html( $heba_desc ); ?></span>
 					<?php if ( $heba_strip ) : ?>
 						<img class="heba-co-opt__logos" src="<?php echo esc_url( $heba_strip ); ?>" alt="<?php esc_attr_e( 'Besteron, Visa, Mastercard, Maestro, Apple Pay, Google Pay', 'medizin' ); ?>" width="235" height="33" loading="lazy">

@@ -54,6 +54,32 @@ function heba_co_upload_url( $relative ) {
 }
 
 /**
+ * Delivery type of the chosen shipping rate: pickup, parcel (GLS ParcelShop/box) or courier.
+ *
+ * @return string
+ */
+function heba_co_chosen_delivery() {
+	if ( ! WC()->session || ! WC()->shipping() ) {
+		return 'courier';
+	}
+	$chosen = (array) WC()->session->get( 'chosen_shipping_methods', array() );
+	foreach ( WC()->shipping()->get_packages() as $i => $package ) {
+		$rate_id = $chosen[ $i ] ?? '';
+		if ( empty( $package['rates'][ $rate_id ] ) ) {
+			continue;
+		}
+		$rate = $package['rates'][ $rate_id ];
+		if ( 'local_pickup' === $rate->get_method_id() || 'pickup_location' === $rate->get_method_id() ) {
+			return 'pickup';
+		}
+		if ( false !== stripos( $rate->get_label(), 'parcel' ) ) {
+			return 'parcel';
+		}
+	}
+	return 'courier';
+}
+
+/**
  * Price label for the right side of a card: "4,00 €", "+2,00 €" or "Zdarma".
  */
 function heba_co_price_label( $amount, $plus = false ) {
