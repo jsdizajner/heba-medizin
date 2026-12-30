@@ -87,6 +87,11 @@ if ( ! function_exists( 'heba_enqueue_scripts' ) ) {
 		// filemtime changes on every deploy, so browsers never keep a stale style.css.
 		$version = filemtime( get_stylesheet_directory() . '/style.css' );
 		wp_enqueue_style( 'heba-style', get_stylesheet_directory_uri() . '/style.css', array(), $version );
+		// Form system for every WooCommerce form (checkout, Môj účet, withdrawal), 1.11.18.
+		if ( function_exists( 'is_woocommerce' ) && ( is_checkout() || is_account_page() || is_cart() ) ) {
+			$forms = get_stylesheet_directory() . '/assets/forms.css';
+			wp_enqueue_style( 'heba-forms', get_stylesheet_directory_uri() . '/assets/forms.css', array( 'heba-style' ), filemtime( $forms ) );
+		}
 	}
 }
 add_action( 'wp_enqueue_scripts', 'heba_enqueue_scripts', 15 );

@@ -1,0 +1,239 @@
+/**
+ * Heba form system (1.11.18) – one look for every WooCommerce form on the site:
+ * checkout, Môj účet (login, registration, lost password, addresses, account details),
+ * order withdrawal. Figma: "Pokladňa – UX", frame 30 "Formulárové prvky".
+ *
+ * Built for older customers too: text >= 16 px, label above the field in normal case,
+ * visible field border (>= 3:1 against the background, WCAG 1.4.11), error shown by text
+ * and colour, click targets >= 48 px.
+ *
+ * Scope: .form-row inside a form on WooCommerce pages. The header search, product quantity
+ * and the cart coupon (assets/cart.css) are not touched.
+ */
+
+:root {
+	--heba-form-ink: #1f2933;
+	--heba-form-muted: #545b66;
+	--heba-form-border: #8c939e;
+	--heba-form-focus: #2b6fa8;
+	--heba-form-ring: #bfd9f2;
+	--heba-form-error: #c62828;
+	--heba-form-disabled: #eff1f3;
+	--heba-form-radius: 10px;
+}
+
+/* ---- Labels ------------------------------------------------------------------------------ */
+
+:is(.woocommerce, .woocommerce-page) form .form-row > label:not(.checkbox):not(.woocommerce-form__label-for-checkbox),
+.woocommerce-checkout .woocommerce-billing-fields .form-row > label,
+.woocommerce-checkout .woocommerce-shipping-fields .form-row > label,
+.woocommerce-checkout .woocommerce-additional-fields .form-row > label,
+.woocommerce-form-login label:not(.woocommerce-form__label-for-checkbox),
+.woocommerce-form-register label:not(.woocommerce-form__label-for-checkbox),
+.lost_reset_password label:not(.woocommerce-form__label-for-checkbox) {
+	display: block !important;
+	margin: 0 0 8px !important;
+	color: var(--heba-form-ink) !important;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	line-height: 1.4 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+}
+
+:is(.woocommerce, .woocommerce-page) form .form-row .required {
+	color: var(--heba-form-error) !important;
+	text-decoration: none;
+}
+
+/* "(voliteľné)" next to optional labels: quieter than the label itself. */
+:is(.woocommerce, .woocommerce-page) form .form-row label .optional {
+	color: var(--heba-form-muted);
+	font-weight: 400;
+}
+
+/* ---- Text fields, selects, textarea ------------------------------------------------------ */
+
+:is(.woocommerce, .woocommerce-page) form .form-row input.input-text,
+:is(.woocommerce, .woocommerce-page) form .form-row input[type="text"],
+:is(.woocommerce, .woocommerce-page) form .form-row input[type="email"],
+:is(.woocommerce, .woocommerce-page) form .form-row input[type="tel"],
+:is(.woocommerce, .woocommerce-page) form .form-row input[type="password"],
+:is(.woocommerce, .woocommerce-page) form .form-row input[type="number"],
+:is(.woocommerce, .woocommerce-page) form .form-row select,
+:is(.woocommerce, .woocommerce-page) form .form-row textarea,
+:is(.woocommerce, .woocommerce-page) form .form-row .select2-container .select2-selection--single {
+	min-height: 52px;
+	padding: 12px 16px !important;
+	border: 1.5px solid var(--heba-form-border) !important;
+	border-radius: var(--heba-form-radius) !important;
+	background-color: #fff !important;
+	color: var(--heba-form-ink) !important;
+	font-size: 18px !important;
+	line-height: 1.4 !important;
+	box-shadow: none;
+}
+
+:is(.woocommerce, .woocommerce-page) form .form-row textarea {
+	min-height: 120px;
+}
+
+:is(.woocommerce, .woocommerce-page) form .form-row .select2-container .select2-selection--single .select2-selection__rendered {
+	padding: 0 !important;
+	line-height: 1.4 !important;
+	color: var(--heba-form-ink) !important;
+}
+:is(.woocommerce, .woocommerce-page) form .form-row .select2-container .select2-selection--single .select2-selection__arrow {
+	top: 50% !important;
+	right: 12px !important;
+	transform: translateY(-50%);
+}
+
+:is(.woocommerce, .woocommerce-page) form .form-row input::placeholder,
+:is(.woocommerce, .woocommerce-page) form .form-row textarea::placeholder {
+	color: #6b7280 !important;
+	opacity: 1;
+}
+
+/* Password field with the "show" eye: room for the icon. */
+:is(.woocommerce, .woocommerce-page) form .form-row .password-input input {
+	padding-right: 48px !important;
+}
+
+/* Focus: blue border + soft ring (replaces the outline from the accessibility block). */
+:is(.woocommerce, .woocommerce-page) form .form-row input:not([type="checkbox"]):not([type="radio"]):focus,
+:is(.woocommerce, .woocommerce-page) form .form-row select:focus,
+:is(.woocommerce, .woocommerce-page) form .form-row textarea:focus,
+:is(.woocommerce, .woocommerce-page) form .form-row .select2-container--focus .select2-selection--single,
+:is(.woocommerce, .woocommerce-page) form .form-row .select2-container--open .select2-selection--single {
+	border: 2px solid var(--heba-form-focus) !important;
+	outline: none !important;
+	box-shadow: 0 0 0 3px var(--heba-form-ring) !important;
+}
+
+/* Disabled / read-only. */
+:is(.woocommerce, .woocommerce-page) form .form-row input:disabled,
+:is(.woocommerce, .woocommerce-page) form .form-row input[readonly],
+:is(.woocommerce, .woocommerce-page) form .form-row select:disabled,
+:is(.woocommerce, .woocommerce-page) form .form-row textarea:disabled {
+	background-color: var(--heba-form-disabled) !important;
+	color: var(--heba-form-muted) !important;
+	cursor: not-allowed;
+}
+
+/* ---- Help text and errors ---------------------------------------------------------------- */
+
+:is(.woocommerce, .woocommerce-page) form .form-row .description,
+:is(.woocommerce, .woocommerce-page) form .form-row .woocommerce-input-wrapper + .description,
+.woocommerce-OrderWithdrawalForm .woocommerce-order-withdrawal-content__note,
+.woocommerce-EditAccountForm .form-row > span > em {
+	display: block;
+	margin-top: 6px;
+	color: var(--heba-form-muted) !important;
+	font-size: 15px !important;
+	line-height: 1.4;
+	font-style: normal;
+}
+
+:is(.woocommerce, .woocommerce-page) form .form-row.woocommerce-invalid input.input-text,
+:is(.woocommerce, .woocommerce-page) form .form-row.woocommerce-invalid input[type="password"],
+:is(.woocommerce, .woocommerce-page) form .form-row.woocommerce-invalid select,
+:is(.woocommerce, .woocommerce-page) form .form-row.woocommerce-invalid textarea,
+:is(.woocommerce, .woocommerce-page) form .form-row.woocommerce-invalid .select2-selection--single,
+:is(.woocommerce, .woocommerce-page) form .form-row.woocommerce-invalid-required-field input.input-text,
+:is(.woocommerce, .woocommerce-page) form .form-row.woocommerce-invalid-required-field input[type="password"],
+:is(.woocommerce, .woocommerce-page) form .form-row.woocommerce-invalid-required-field select,
+:is(.woocommerce, .woocommerce-page) form .form-row.woocommerce-invalid-required-field textarea,
+:is(.woocommerce, .woocommerce-page) form .form-row.woocommerce-invalid-required-field .select2-selection--single {
+	border: 2px solid var(--heba-form-error) !important;
+}
+
+/* WooCommerce inline errors (checkout-inline-error-message) and our phone message. */
+:is(.woocommerce, .woocommerce-page) form .form-row .checkout-inline-error-message,
+.phone-error-message {
+	display: flex !important;
+	gap: 8px;
+	align-items: flex-start;
+	margin-top: 6px;
+	color: var(--heba-form-error) !important;
+	font-size: 15px !important;
+	font-weight: 500;
+	line-height: 1.4;
+}
+:is(.woocommerce, .woocommerce-page) form .form-row .checkout-inline-error-message::before,
+.phone-error-message::before {
+	content: "!";
+	flex: 0 0 18px;
+	height: 18px;
+	margin-top: 2px;
+	border-radius: 50%;
+	background: var(--heba-form-error);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 18px;
+	text-align: center;
+}
+
+/* ---- Checkbox and radio (parent theme draws them with ::before / ::after) ----------------- */
+/* Only checkout and Môj účet, so product swatches and shop filters keep their look. */
+
+:is(.woocommerce-checkout, .woocommerce-account) form input[type="checkbox"],
+:is(.woocommerce-checkout, .woocommerce-account) form input[type="radio"] {
+	width: 24px;
+	height: 24px;
+	flex: 0 0 24px;
+	margin: 0 12px 0 0;
+	vertical-align: middle;
+}
+:is(.woocommerce-checkout, .woocommerce-account) form input[type="checkbox"]::before {
+	width: 24px;
+	height: 24px;
+	border: 1.5px solid var(--heba-form-border);
+	border-radius: 5px;
+}
+:is(.woocommerce-checkout, .woocommerce-account) form input[type="checkbox"]:hover::before {
+	border-color: var(--heba-form-focus);
+}
+:is(.woocommerce-checkout, .woocommerce-account) form input[type="checkbox"]:checked::before {
+	background: var(--heba-form-focus);
+	border-color: var(--heba-form-focus);
+}
+:is(.woocommerce-checkout, .woocommerce-account) form input[type="checkbox"]::after {
+	font-size: 15px;
+}
+:is(.woocommerce-checkout, .woocommerce-account) form .form-row.woocommerce-invalid input[type="checkbox"]::before {
+	border: 2px solid var(--heba-form-error);
+}
+
+:is(.woocommerce-checkout, .woocommerce-account) form input[type="radio"]::before {
+	width: 24px;
+	height: 24px;
+	border: 1.5px solid var(--heba-form-border);
+}
+:is(.woocommerce-checkout, .woocommerce-account) form input[type="radio"]:checked::before {
+	border: 7px solid var(--heba-form-focus);
+}
+:is(.woocommerce-checkout, .woocommerce-account) form input[type="radio"]::after {
+	display: none;
+}
+
+/* Checkbox rows: the whole label is the click target, at least 48 px tall. */
+:is(.woocommerce-checkout, .woocommerce-account) form label.checkbox,
+:is(.woocommerce-checkout, .woocommerce-account) form .woocommerce-form__label-for-checkbox {
+	display: inline-flex !important;
+	align-items: center;
+	min-height: 48px;
+	color: var(--heba-form-ink) !important;
+	font-size: 17px !important;
+	font-weight: 400 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+	cursor: pointer;
+}
+
+/* ---- Spacing ----------------------------------------------------------------------------- */
+
+:is(.woocommerce, .woocommerce-page) form .form-row {
+	margin-bottom: 24px;
+}

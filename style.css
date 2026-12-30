@@ -3,7 +3,7 @@ Theme Name: Heba
 Theme URI: http://heba.sk
 Author: Július Sipos
 Author URI: http://heba.sk
-Version: 1.11.17
+Version: 1.11.20
 Template: medizin
 Text Domain: medizin
 */
@@ -731,16 +731,7 @@ are not positioned, so that box lands in the middle of the label text.
 	opacity: 1;
 }
 
-/* Phone error message (inc/checkout-ux.php). */
-.phone-error-message {
-	display: block;
-	margin-top: 6px;
-	color: #c62828;
-	font-size: 13px;
-}
-.woocommerce form .form-row.woocommerce-invalid-phone input.input-text {
-	border-color: #c62828 !important;
-}
+/* Phone error message (inc/checkout-ux.php): look in assets/forms.css. */
 
 /* Order total right above the order button. */
 .heba-order-total {
@@ -858,11 +849,10 @@ body {
 .woocommerce-breadcrumb,
 .woocommerce-breadcrumb a,
 .page-breadcrumb,
-.page-breadcrumb a,
-.woocommerce form .form-row label,
-.woocommerce-checkout .form-row label {
+.page-breadcrumb a {
 	color: #6b6b6b !important;
 }
+/* Form labels: assets/forms.css (1.11.18). */
 
 /* Footer colours are left to Elementor (Footer - Main), so its hover effects work.
  * Keep footer text at #6b6b6b or darker and link hover at #2b6fa8 or darker there. */
