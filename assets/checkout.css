@@ -53,6 +53,13 @@
 	top: 24px;
 }
 
+/* Plugin panel background and padding: the cards carry the look now. */
+.woocommerce-checkout .thwmsc-tab-panel {
+	background: transparent !important;
+	padding: 0 !important;
+	border: 0 !important;
+}
+
 /* Cards ---------------------------------------------------------------------------------------- */
 
 .heba-co-card,
@@ -97,6 +104,9 @@
 
 .woocommerce-checkout #shipping_method > li,
 .woocommerce-checkout ul.wc_payment_methods > li {
+	display: block !important;
+	height: auto !important;
+	min-height: 0 !important;
 	position: relative;
 	margin: 0 !important;
 	padding: 0 !important;
@@ -121,12 +131,16 @@
 	transform: translateY(-50%);
 	margin: 0 !important;
 	z-index: 1;
+	opacity: 1 !important;
+	visibility: visible !important;
 }
 
 .woocommerce-checkout #shipping_method > li > label,
 .woocommerce-checkout ul.wc_payment_methods .payment_title > label {
 	display: block !important;
 	width: 100%;
+	height: auto !important;
+	min-height: 0 !important;
 	margin: 0 !important;
 	padding: 18px 20px 18px 60px !important;
 	cursor: pointer;
@@ -170,6 +184,9 @@
 }
 
 .heba-co-opt__text {
+	min-width: 0;
+	white-space: normal;
+	overflow-wrap: anywhere;
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
@@ -199,6 +216,12 @@
 	font-size: 18px;
 	color: var(--heba-co-ink);
 	white-space: nowrap;
+}
+
+.heba-co-price .amount,
+.heba-co-summary .amount,
+.heba-co-card--submit .heba-order-total__value .amount {
+	color: inherit !important;
 }
 
 .heba-co-price--free {
@@ -420,6 +443,16 @@
 	align-items: start;
 	font-size: 16px;
 	line-height: 1.4;
+}
+
+.heba-co-summary__thumb {
+	display: block;
+	width: 56px;
+	height: 56px;
+	overflow: hidden;
+	border-radius: 8px;
+	background: #f4f6f8;
+	font-size: 0;
 }
 
 .heba-co-summary__thumb img {

@@ -227,12 +227,17 @@
 
 	function markSelected() {
 		$('#shipping_method > li, ul.wc_payment_methods > li').each(function () {
-			$(this).toggleClass('is-selected', $(this).find('input[type="radio"]:checked').length > 0);
+			$(this).toggleClass('is-selected', $(this).find('> input:checked, > .payment_title > input:checked').length > 0);
 		});
 	}
 
-	$(document.body).on('change', 'input.shipping_method, input[name="payment_method"]', markSelected);
-	$(document.body).on('updated_checkout payment_method_selected', markSelected);
+	function markSelectedSoon() {
+		setTimeout(markSelected, 0);
+		setTimeout(markSelected, 300);
+	}
+
+	$(document.body).on('change click', 'input.shipping_method, input[name="payment_method"]', markSelectedSoon);
+	$(document.body).on('updated_checkout payment_method_selected', markSelectedSoon);
 
 	// --- Wiring ------------------------------------------------------------------------------------------
 

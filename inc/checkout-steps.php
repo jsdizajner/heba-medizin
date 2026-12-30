@@ -308,7 +308,10 @@ function heba_co_summary_html() {
 				printf( esc_html__( 'Vaša objednávka (%d ks)', 'medizin' ), (int) $count );
 				?>
 			</span>
-			<span class="heba-co-summary__toggle-total"><?php echo wp_kses_post( wc_price( $total ) ); ?></span>
+			<span class="heba-co-summary__toggle-total">
+				<span class="heba-co-when-step-0"><?php echo wp_kses_post( wc_price( $before_delivery ) ); ?></span>
+				<span class="heba-co-when-later"><?php echo wp_kses_post( wc_price( $total ) ); ?></span>
+			</span>
 		</button>
 
 		<div class="heba-co-summary__body" id="heba-co-summary-body">
