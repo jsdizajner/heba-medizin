@@ -11,6 +11,11 @@
  * Návrh: Figma „Heba – Infoblok dostupnosti“, stránka „Texty kategórií – SEO“
  * (desktop 30, mobil v2 41), schválené 2026-12-31.
  *
+ * 1.12.9: bloky pre Prenájom pomôcok (stránka Figma „Prenájom pomôcok“) sú iba
+ * HTML s triedami v poli „Text pod produktmi“ a štýly v style.css:
+ * ol.heba-steps (kroky s ikonami), .heba-pay (Čo platíte), .heba-note (upozornenie),
+ * .heba-contact-box (kontakt, nahrádza box „Neviete si vybrať?“).
+ *
  * @package Heba
  */
 
@@ -129,7 +134,8 @@ add_action(
 			return;
 		}
 
-		$phone = heba_cat_help_phone();
+		// Text s vlastným kontaktným boxom (napr. Prenájom pomôcok) nemá druhý box „Neviete si vybrať?“.
+		$phone = false !== strpos( $text, 'heba-contact-box' ) ? '' : heba_cat_help_phone();
 
 		echo '<section class="heba-cat-text" aria-label="Viac o kategórii">';
 		echo wp_kses_post( wpautop( $text ) );
@@ -184,6 +190,15 @@ add_action(
 				btn.textContent = open ? 'Menej' : 'Viac';
 			} );
 			el.insertAdjacentElement( 'afterend', btn );
+			// Odsek s telefónom (odkaz tel:) ostane viditeľný pod „Viac“. Popis kategórie nemá triedy,
+			// preto sa hľadá podľa odkazu.
+			var keep = el.querySelectorAll( 'p' );
+			for ( var i = keep.length - 1; i >= 0; i-- ) {
+				if ( keep[ i ].querySelector( ':scope > a[href^="tel:"]' ) ) {
+					keep[ i ].classList.add( 'heba-keep-visible' );
+					btn.insertAdjacentElement( 'afterend', keep[ i ] );
+				}
+			}
 		} )();
 		</script>
 		<?php
