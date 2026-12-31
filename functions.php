@@ -30,6 +30,11 @@ require __DIR__ . '/inc/checkout-steps.php';
 require __DIR__ . '/inc/translations.php';
 
 /**
+ * Category pages: drop the current category from Medizin's active filters block
+ */
+require __DIR__ . '/inc/active-filters.php';
+
+/**
  * Accessibility: skip link, product image alt fallback, names for icon-only controls
  */
 require __DIR__ . '/inc/accessibility.php';
