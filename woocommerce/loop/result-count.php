@@ -23,7 +23,8 @@ defined( 'ABSPATH' ) || exit;
 	} else {
 		$first = ( $per_page * $current ) - $per_page + 1;
 		$last  = min( $total, $per_page * $current );
-		printf( 'Zobrazené %1$d&ndash;%2$d z %3$d produktov', $first, $last, $total );
+		// Na mobile je počet v jednom riadku so zoradením, preto krátka verzia (CSS prepína).
+		printf( '<span class="heba-count-full">Zobrazené %1$d&ndash;%2$d z %3$d produktov</span><span class="heba-count-short" aria-hidden="true">%3$d produktov</span>', $first, $last, $total );
 	}
 	// phpcs:enable WordPress.Security
 	?>

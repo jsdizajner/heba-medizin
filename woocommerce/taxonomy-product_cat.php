@@ -42,7 +42,18 @@ if ( $page_sidebar1 !== 'none' ) {
 
 			<div class="page-main-content">
 
-				<h3><?php echo $wp_query->get_queried_object()->name; ?></h3>
+				<h1 class="heba-cat-title"><?php echo esc_html( single_term_title( '', false ) ); ?></h1>
+
+				<?php
+					/**
+					 * woocommerce_archive_description hook.
+					 *
+					 * @hooked woocommerce_taxonomy_archive_description - 10
+					 * @hooked woocommerce_product_archive_description - 10
+					 */
+					do_action( 'woocommerce_archive_description' );
+					?>
+
 				<?php
 				if ( is_product_category() ) {
 
@@ -67,16 +78,6 @@ if ( $page_sidebar1 !== 'none' ) {
 				    echo $output . '</ul>';
 				}
 				?>
-
-				<?php
-					/**
-					 * woocommerce_archive_description hook.
-					 *
-					 * @hooked woocommerce_taxonomy_archive_description - 10
-					 * @hooked woocommerce_product_archive_description - 10
-					 */
-					do_action( 'woocommerce_archive_description' );
-					?>
 
 					<?php
 					$shop_page_display = get_option( 'woocommerce_shop_page_display', '' );

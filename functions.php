@@ -60,6 +60,11 @@ require __DIR__ . '/inc/mobile-header.php';
 require __DIR__ . '/inc/catalog-stock-order.php';
 
 /**
+ * Texty kategórií (SEO): úvod nad produktmi, pole „Text pod produktmi“, skrátený úvod na mobile
+ */
+require __DIR__ . '/inc/category-seo-text.php';
+
+/**
  * Medizin_Woo::enqueue_wc_cart_fragments() calls WC()->cart->is_empty() without a null check.
  * On requests where WooCommerce has not loaded the cart (seen on 404 pages) that is a fatal error.
  * Load the cart before the theme's callback runs.
