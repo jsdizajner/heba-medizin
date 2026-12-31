@@ -190,10 +190,14 @@ add_action(
 				btn.textContent = open ? 'Menej' : 'Viac';
 			} );
 			el.insertAdjacentElement( 'afterend', btn );
-			// Prvky s triedou heba-keep-visible (napr. telefón na prenájom) ostanú viditeľné pod „Viac“.
-			var keep = el.querySelectorAll( '.heba-keep-visible' );
+			// Odsek s telefónom (odkaz tel:) ostane viditeľný pod „Viac“. Popis kategórie nemá triedy,
+			// preto sa hľadá podľa odkazu.
+			var keep = el.querySelectorAll( 'p' );
 			for ( var i = keep.length - 1; i >= 0; i-- ) {
-				btn.insertAdjacentElement( 'afterend', keep[ i ] );
+				if ( keep[ i ].querySelector( ':scope > a[href^="tel:"]' ) ) {
+					keep[ i ].classList.add( 'heba-keep-visible' );
+					btn.insertAdjacentElement( 'afterend', keep[ i ] );
+				}
 			}
 		} )();
 		</script>

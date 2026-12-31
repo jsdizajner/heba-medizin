@@ -1293,30 +1293,35 @@ body.woocommerce-page input.button:hover,
 /*****************************************/
 /* HTML je v poli „Text pod produktmi“ kategórie Prenájom pomôcok. Figma: stránka „Prenájom pomôcok“. */
 
-/* Riadok s telefónom a odkazom v úvode kategórie */
-.term-description .heba-rent-quick,
-.heba-rent-quick {
+/* Riadok s telefónom a odkazom v úvode kategórie. Popis kategórie WordPress pri ukladaní
+   zbaví tried, preto sa riadok spozná podľa odkazu tel: (samostatný odsek v popise). */
+.page-main-content .term-description p:has(> a[href^="tel:"]),
+.heba-keep-visible {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 8px 32px;
 	margin: 16px 0 0;
 }
-.heba-rent-quick a {
+.page-main-content .term-description p:has(> a[href^="tel:"]) a,
+.heba-keep-visible a {
 	color: #2b6fa8;
 	text-decoration: none;
 }
-.heba-rent-quick a:hover,
-.heba-rent-quick a:focus-visible {
+.page-main-content .term-description p:has(> a[href^="tel:"]) a:hover,
+.heba-keep-visible a:hover {
 	text-decoration: underline;
 }
-.heba-rent-quick .heba-tel {
+.page-main-content .term-description a[href^="tel:"],
+.heba-keep-visible a[href^="tel:"] {
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
 	font-weight: 700;
 	font-size: 17px;
 }
+.page-main-content .term-description a[href^="tel:"]::before,
+.heba-keep-visible a[href^="tel:"]::before,
 .heba-tel::before {
 	content: "";
 	flex: 0 0 20px;
