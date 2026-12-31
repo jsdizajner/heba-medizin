@@ -63,6 +63,7 @@ require __DIR__ . '/inc/catalog-stock-order.php';
  * Texty kategórií (SEO): úvod nad produktmi, pole „Text pod produktmi“, skrátený úvod na mobile
  */
 require __DIR__ . '/inc/category-seo-text.php';
+require __DIR__ . '/inc/product-single-h1.php';
 
 /**
  * Medizin_Woo::enqueue_wc_cart_fragments() calls WC()->cart->is_empty() without a null check.
